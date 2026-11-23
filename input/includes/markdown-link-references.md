@@ -94,6 +94,7 @@
 [JP_Coverage_InsuredPersonNumber]: StructureDefinition-jp-coverage-insuredpersonnumber.html
 [JP_Coverage_InsuredPersonSubNumber]: StructureDefinition-jp-coverage-insuredpersonsubnumber.html
 [JP_Coverage_InsuredPersonSymbol]: StructureDefinition-jp-coverage-insuredpersonsymbol.html
+[JP_FamilyMemberHistory_BirthOrder]: StructureDefinition-jp-familymemberhistory-birthorder.html
 [JP_Immunization_CertificatedDate]: StructureDefinition-jp-immunization-certificateddate.html
 [JP_Immunization_DueDateOfNextDose]: StructureDefinition-jp-immunization-duedateofnextdose.html
 [JP_Immunization_ManufacturedDate]: StructureDefinition-jp-immunization-manufactureddate.html
@@ -145,6 +146,7 @@
 [JP_Patient_KanaSort_SP]: SearchParameter-jp-patient-kanasort-sp.html
 
 <!-- CodeSystem -->
+[JP_BirthOrder_CS]: CodeSystem-jp-birthorder-cs.html
 [JP_ConditionDiseaseOutcomeHL70241_CS]: CodeSystem-jp-condition-disease-outcome-hl70241-cs.html
 [JP_ConditionDiseaseOutcomeReceipt_CS]: CodeSystem-jp-condition-disease-outcome-receipt-cs.html
 [JP_DentalBodySite_CS]: CodeSystem-jp-dental-bodysite-cs.html
@@ -156,14 +158,17 @@
 [JP_DentalSimpleMissingTeethObservation_CS]: CodeSystem-jp-dental-simple-missingteeth-observation-cs.html
 [JP_DentalSimplePresentTeethObservation_CS]: CodeSystem-jp-dental-simple-presentteeth-observation-cs.html
 [JP_DentalSurfaceBodyStructure_CS]: CodeSystem-jp-dental-surfacebodystructure-cs.html
+[JP_MedicationSubstitutionProhibitionReason_CS]: CodeSystem-jp-medication-substitution-prohibition-reason-cs.html
 [JP_ObservationBodyMeasurementCode_CS]: CodeSystem-jp-observation-bodymeasurement-code-cs.html
 [JP_ObservationDentalCategory_CS]: CodeSystem-jp-observation-dental-category-cs.html
 [JP_ObservationElectrocardiogramDuration_CS]: CodeSystem-jp-observation-electrocardiogram-duration-cs.html
 [JP_ObservationElectrocardiogramExtraCategory_CS]: CodeSystem-jp-observation-electrocardiogram-extracategory-cs.html
 [JP_ObservationElectrocardiogramStressType_CS]: CodeSystem-jp-observation-electrocardiogram-stresstype-cs.html
 [JP_Undefined_CS]: CodeSystem-jp-undefined-cs.html
+[JP_V3RoleCode_CS]: CodeSystem-jp-v3RoleCode-cs.html
 
 <!-- ValueSet -->
+[JP_BirthOrder_VS]: ValueSet-jp-birthorder-vs.html
 [JP_Condition_BodySite_VS]: ValueSet-jp-condition-bodysite-vs.html
 [JP_ConditionDiseaseOutcomeReceipt_VS]: ValueSet-jp-condition-disease-outcome-receipt-vs.html
 [JP_DentalBodySite_VS]: ValueSet-jp-dental-bodysite-vs.html
@@ -177,7 +182,9 @@
 [JP_DentalSurfaceBodyStructure_VS]: ValueSet-jp-dental-surfacebodystructure-vs.html
 [JP_DentalTeethObservation_VS]: ValueSet-jp-dental-teethobservation-vs.html
 [JP_DICOMModality_VS]: ValueSet-jp-dicommodality-vs.html
+[JP_FamilyMember_VS]: ValueSet-jp-familymember-vs.html
 [JP_ImagingStudy_Radiology_BodySite_VS]: ValueSet-jp-imagingstudy-radiology-bodysite-vs.html
+[JP_MedicationSubstitutionProhibitionReason_VS]: ValueSet-jp-medication-substitution-prohibition-reason-vs.html
 [JP_Observation_BodySite_VS]: ValueSet-jp-observation-bodysite-vs.html
 [JP_ObservationDetailedDentalCategory_VS]: ValueSet-jp-observation-detailed-dental-category-vs.html
 [JP_ObservationElectrocardiogramComponentCode_VS]: ValueSet-jp-observation-electrocardiogram-component-code-vs.html
@@ -207,10 +214,10 @@
 [jp-familymemberhistory-example-2]: FamilyMemberHistory-jp-familymemberhistory-example-2.html
 [jp-familymemberhistory-example-3]: FamilyMemberHistory-jp-familymemberhistory-example-3.html
 [jp-familymemberhistory-example-4]: FamilyMemberHistory-jp-familymemberhistory-example-4.html
-[jp-familymemberhistory-example-list-1]: List-jp-familymemberhistory-example-list-1.html
 [jp-imagingstudy-endoscopy-example-1]: ImagingStudy-jp-imagingstudy-endoscopy-example-1.html
 [jp-imagingstudy-radiology-example-1]: ImagingStudy-jp-imagingstudy-radiology-example-1.html
 [jp-immunization-example-1]: Immunization-jp-immunization-example-1.html
+[jp-familymemberhistory-example-list-1]: List-jp-familymemberhistory-example-list-1.html
 [jp-location-example-examinationroom]: Location-jp-location-example-examinationroom.html
 [jp-location-example-ope]: Location-jp-location-example-ope.html
 [jp-location-example-ward]: Location-jp-location-example-ward.html

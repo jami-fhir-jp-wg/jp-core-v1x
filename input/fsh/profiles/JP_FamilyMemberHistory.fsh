@@ -12,6 +12,7 @@ Description: "このプロファイルはFamilyMemberHistoryリソースに対�
 * . ^short = "患者の家族の、患者の診療に関連する情報（家族歴）"
 * . ^definition = "患者の家族の、患者の診療に関連する重要な健康状態に関する情報。"
 * patient only Reference(JP_Patient)
+* relationship from JP_FamilyMember_VS (example)
 * reasonReference only Reference(QuestionnaireResponse or DocumentReference or JP_AllergyIntolerance or JP_Condition or JP_Observation_Common or JP_DiagnosticReport_Common)
 // Extension 参照宣言
 * extension contains JP_FamilyMemberHistory_BirthOrder named BirthOrder ..1

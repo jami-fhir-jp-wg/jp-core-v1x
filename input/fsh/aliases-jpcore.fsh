@@ -360,6 +360,7 @@ Alias: $JP_ReasonCodesJed_VS = http://jpfhir.jp/fhir/core/ValueSet/JP_ReasonCode
 Alias: $JP_SimpleObservationCategory_VS = http://jpfhir.jp/fhir/core/ValueSet/JP_SimpleObservationCategory_VS
 Alias: $JP_Undefined_VS = http://jpfhir.jp/fhir/core/ValueSet/JP_Undefined_VS
 Alias: $JP_BirthOrder_VS = http://jpfhir.jp/fhir/core/ValueSet/JP_BirthOrder_VS
+Alias: $JP_FamilyMember_VS = http://jpfhir.jp/fhir/core/ValueSet/JP_FamilyMember_VS
 
 // 病名修飾コード（MEDIS病名交換用/管理修飾コード、支払基金修飾語コード）の ValueSet alias は
 // Clins では定義されているが JP Core では未定義のため、ここでは定義しない（将来採用時に追加）。
