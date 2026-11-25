@@ -5,15 +5,15 @@ Description: "JP Coreにて定義した家族歴のFamilyMemberHistoryリソー�
 * ^url = $JP_BirthOrder_CS
 * ^status = #active
 * ^experimental = false
-* ^date = "2026-11-01"
+* ^date = "2026-11-25"
 * ^purpose = """
-本コードシステムは、患者との続柄そのものを表すのではなく、FamilyMemberHistory.relationship を補足する情報として、家族内で用いられる出生順に基づく呼称を表現するために定義した。
+本コードシステムは、患者との続柄そのものを表すのではなく、`FamilyMemberHistory.relationship` を補足する情報として、家族内で用いられる出生順に基づく呼称を表現するために定義した。
 
-各コードには機械処理用のプロパティ（category：呼称系列、order：系列内順位）を付与しており、プログラムによる判定・集計に利用できる。
+各コードには機械処理用のプロパティ（`category`：呼称系列、`order`：系列内順位）を付与しており、プログラムによる判定・集計に利用できる。
 
-十一男・十一女以降が必要となった場合は、既定で第10位まで収載している son-1〜son-10、daughter-1〜daughter-10 と同一の命名規則（son-<順位>／daughter-<順位>）に従って本CodeSystemへconceptを追加して表現すること。追加するconceptの display および designation も、既存concept（例：長男／first son）と一貫した表記規則に従って付与すること。
+[戸籍情報システム標準仕様書【第6.0版】](https://www.moj.go.jp/content/001470510.pdf)に基づき、十九男・十九女まで定義している。第20位以降が必要となった場合は、既存の定義（`son-1`〜`son-19`、`daughter-1`〜`daughter-19`）と同一の命名規則（`son-<順位>`、`daughter-<順位>`）に従って本CodeSystemへconceptを追加して表現すること。追加するconceptの `display` および `designation` も、既存concept（例：長男／first son）と一貫した表記規則に従って付与すること。
 
-対応する個別conceptが追加されるまでの間は、暫定的に nec を使用し、申告された呼称を CodeableConcept.text に記載することが望ましい。個別conceptの公開後は、新規記録において当該コードを使用すること。
+対応する個別 concept が追加されるまでの間は、暫定的に `nec` を使用し、申告された呼称を `CodeableConcept.text` に記載することが望ましい。個別 concept の公開後は、新規記録において当該コードを使用すること。
 """
 * ^caseSensitive = true
 * ^content = #complete
@@ -102,6 +102,69 @@ Description: "JP Coreにて定義した家族歴のFamilyMemberHistoryリソー�
   * ^property[=].valueInteger = 10
   * ^designation[0].language = #ja
   * ^designation[=].value = "十男"
+* #son-11 "eleventh son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 11
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十一男"
+* #son-12 "twelfth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 12
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十二男"
+* #son-13 "thirteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 13
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十三男"
+* #son-14 "fourteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 14
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十四男"
+* #son-15 "fifteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 15
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十五男"
+* #son-16 "sixteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 16
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十六男"
+* #son-17 "seventeenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 17
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十七男"
+* #son-18 "eighteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 18
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十八男"
+* #son-19 "nineteenth son"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "son"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 19
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十九男"
 
 // ===== Daughters =====
 * #daughter-1 "first daughter"
@@ -178,9 +241,72 @@ Description: "JP Coreにて定義した家族歴のFamilyMemberHistoryリソー�
   * ^property[=].valueInteger = 10
   * ^designation[0].language = #ja
   * ^designation[=].value = "十女"
+* #daughter-11 "eleventh daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 11
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十一女"
+* #daughter-12 "twelfth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 12
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十二女"
+* #daughter-13 "thirteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 13
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十三女"
+* #daughter-14 "fourteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 14
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十四女"
+* #daughter-15 "fifteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 15
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十五女"
+* #daughter-16 "sixteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 16
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十六女"
+* #daughter-17 "seventeenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 17
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十七女"
+* #daughter-18 "eighteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 18
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十八女"
+* #daughter-19 "nineteenth daughter"
+  * ^property[0].code = #category
+  * ^property[=].valueString = "daughter"
+  * ^property[+].code = #order
+  * ^property[=].valueInteger = 19
+  * ^designation[0].language = #ja
+  * ^designation[=].value = "十九女"
 
 // ===== Exceptional / unspecified cases =====
-* #nec "not elsewhere classified" "出生順の呼称はあるが、本CodeSystemの個別コードでは表現できない場合。例えば、十一男・十一女以降の個別コードが未収載の場合に用いる。申告された呼称はCodeableConcept.textに記載することが望ましい。"
+* #nec "not elsewhere classified" "出生順の呼称はあるが、本CodeSystemの個別コードでは表現できない第二十位以降の個別コードが未収載の場合に用いる。申告された呼称は `CodeableConcept.text` に記載することが望ましい。"
   * ^designation[0].language = #ja
   * ^designation[=].value = "分類不能"
 
