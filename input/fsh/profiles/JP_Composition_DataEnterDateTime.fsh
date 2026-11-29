@@ -9,7 +9,7 @@ Description: "記事の入力日時を格納するための拡張"
 * ^status = #active
 * ^date = "2026-11-01"
 * ^context[0].type = #element
-* ^context[0].expression = "Composition.section.section"
+* ^context[0].expression = "Composition.section"
 * . ^short = "記事の入力日時"
 * . ^definition = "記事の入力日時を格納するための拡張"
 * url = $JP_Composition_DataEnterDateTime (exactly)

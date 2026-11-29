@@ -25,6 +25,7 @@
 [JP_DocumentCodes_DiagnosticReport_VS]: https://jpfhir.jp/fhir/core/ValueSet/JP_DocumentCodes_DiagnosticReport_VS.html
 [JP_ReasonCodesJed_VS]: https://jpfhir.jp/fhir/core/ValueSet/JP_ReasonCodesJed_VS.html
 [JP_SimpleObservationCategory_VS]: https://jpfhir.jp/fhir/core/ValueSet/JP_SimpleObservationCategory_VS.html
+[composition-clinicaldocument-versionnumber]: https://hl7.org/fhir/R4/extension-composition-clinicaldocument-versionnumber.html
 
 <!-- 
 [JP_MedicationExampleDosageComment_CS]: CodeSystem-jp-medication-example-dosagecomment-cs.html

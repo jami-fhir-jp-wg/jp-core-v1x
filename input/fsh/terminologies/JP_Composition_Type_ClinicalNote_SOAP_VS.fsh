@@ -1,8 +1,8 @@
-ValueSet: JP_Composition_ProgressNote_Type_VS
-Id: jp-composition-progressnote-type-vs
-Title: "JP Core Composition Progress Note Type ValueSet"
+ValueSet: JP_Composition_Type_ClinicalNote_SOAP_VS
+Id: jp-composition-type-clinicalnote-soap-vs
+Title: "JP Core Composition Type ClinicalNote SOAP ValueSet"
 Description: "SOAP形式の記録種別を示す値セット"
-* ^url = $JP_Composition_ProgressNote_Type_VS
+* ^url = $JP_Composition_Type_ClinicalNote_SOAP_VS
 * ^status = #active
 * ^experimental = false
 * ^date = "2026-11-01"

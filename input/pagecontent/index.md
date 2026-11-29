@@ -77,7 +77,8 @@ JP Core FHIR コンテンツ: JP Core で利用する FHIR の詳細について
     * [JP Core Condition Diagnosis (診断) プロファイル][JP_Condition_Diagnosis]
   * [JP Core Procedure （処置）プロファイル][JP_Procedure]
   * [JP Core FamilyMemberHistory（家族歴）プロファイル][JP_FamilyMemberHistory]
-  * [JP Core Composition ProgressNote （経過記録）プロファイル][JP_Composition_ProgressNote]
+  * [JP Core Composition ClinicalNote Common （診療記録共通）プロファイル][JP_Composition_ClinicalNote_Common]
+    * [JP Core Composition ClinicalNote SOAP （SOAP形式診療記録）プロファイル][JP_Composition_ClinicalNote_SOAP]
 * [Workflowグループ](group-workflow.html)
   * ServiceRequest (サービスリクエスト)
     * [JP Core ServiceRequest Common (共通) プロファイル][JP_ServiceRequest_Common]

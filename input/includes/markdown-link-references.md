@@ -17,7 +17,10 @@
 [JP_AllergyIntolerance]: StructureDefinition-jp-allergyintolerance.html
 [JP_Binary]: StructureDefinition-jp-binary.html
 [JP_CarePlan]: StructureDefinition-jp-careplan.html
-[JP_Composition_ProgressNote]: StructureDefinition-jp-composition-progressnote.html
+[JP_Composition_ClinicalNote_Common]: StructureDefinition-jp-composition-clincalnote-common.html
+[JP_Composition_ClinicalNote_FADR]: StructureDefinition-jp-composition-clinicalnote-fadr.html
+[JP_Composition_ClinicalNote_Other]: StructureDefinition-jp-composition-clinicalnote-other.html
+[JP_Composition_ClinicalNote_SOAP]: StructureDefinition-jp-composition-clinicalnote-soap.html
 [JP_Condition_Diagnosis]: StructureDefinition-jp-condition-diagnosis.html
 [JP_Condition]: StructureDefinition-jp-condition.html
 [JP_Consent]: StructureDefinition-jp-consent.html
@@ -170,7 +173,7 @@
 [JP_Undefined_CS]: CodeSystem-jp-undefined-cs.html
 
 <!-- ValueSet -->
-[JP_Composition_ProgressNote_Type_VS]: ValueSet-jp-composition-progressnote-type-vs.html
+[JP_Composition_Type_ClinicalNote_SOAP_VS]: ValueSet-jp-composition-type-clinicalnote-soap-vs.html
 [JP_Condition_BodySite_VS]: ValueSet-jp-condition-bodysite-vs.html
 [JP_ConditionDiseaseOutcomeReceipt_VS]: ValueSet-jp-condition-disease-outcome-receipt-vs.html
 [JP_DentalBodySite_VS]: ValueSet-jp-dental-bodysite-vs.html

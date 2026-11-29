@@ -11,7 +11,7 @@ Description: "記録/記事のイベント日時を格納するための拡張"
 * ^context[0].type = #element
 * ^context[0].expression = "Composition"
 * ^context[1].type = #element
-* ^context[1].expression = "Composition.section.section"
+* ^context[1].expression = "Composition.section"
 * . ^short = "記録/記事のイベント日時"
 * . ^definition = "記録/記事のイベント日時を格納するための拡張"
 * url = $JP_Composition_EventDateTime (exactly)
