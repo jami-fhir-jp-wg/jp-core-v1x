@@ -17,7 +17,7 @@
 [JP_AllergyIntolerance]: StructureDefinition-jp-allergyintolerance.html
 [JP_Binary]: StructureDefinition-jp-binary.html
 [JP_CarePlan]: StructureDefinition-jp-careplan.html
-[JP_Composition_ClinicalNote_Common]: StructureDefinition-jp-composition-clincalnote-common.html
+[JP_Composition_ClinicalNote_Common]: StructureDefinition-jp-composition-clinicalnote-common.html
 [JP_Composition_ClinicalNote_FADR]: StructureDefinition-jp-composition-clinicalnote-fadr.html
 [JP_Composition_ClinicalNote_Other]: StructureDefinition-jp-composition-clinicalnote-other.html
 [JP_Composition_ClinicalNote_SOAP]: StructureDefinition-jp-composition-clinicalnote-soap.html
