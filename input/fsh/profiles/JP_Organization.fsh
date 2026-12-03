@@ -21,8 +21,8 @@ Description: "このプロファイルはOrganizationリソースに対して、
 * extension[prefectureNo] ^short = "都道府県番号２桁を表現するExtension"
 * extension[prefectureNo] ^comment = "都道府県番号２桁。Identifier型の拡張を使用する。  
 valueには都道府県番号2桁の値を格納し、systemには都道府県番号を表すOID「1.2.392.100495.20.3.21」を指定する。"
-* extension[organizationCategory] ^short = "点数表コード１桁（医科１、非保険検診施設２、歯科３、調剤４、訪問看護ステーション６）を表現するExtension【詳細参照】"
-* extension[organizationCategory] ^comment = "点数表コード１桁（医科１、非保険検診施設２、歯科３、調剤４、訪問看護ステーション６）。systemには点数表番号を表すOID「1.2.392.100495.20.3.22」を指定する。"
+* extension[organizationCategory] ^short = "点数表コード１桁（医科１、非保険検診施設２（業界慣行）、歯科３、調剤４、訪問看護ステーション６、その他９（電話番号代用、業界慣行））を表現するExtension【詳細参照】"
+* extension[organizationCategory] ^comment = "点数表コード１桁（医科１、非保険検診施設２（業界慣行）、歯科３、調剤４、訪問看護ステーション６、その他９（電話番号代用、業界慣行））。systemには点数表番号を表すOID「1.2.392.100495.20.3.22」を指定する。"
 * extension[organizationNo] ^short = "医療機関コード（７桁）を表現するExtension【詳細参照】"
 * extension[organizationNo] ^comment = "医療機関コード（７桁）。Identifier型の拡張「InsuranceOrganizationNo」を使用する。  
 systemには医療機関コードを表すOID「http://jpfhir.jp/fhir/core/mhlw/IdSystem/MedicalOrganizationID」を指定する。  
@@ -178,7 +178,7 @@ Description: "点数表コード１桁を表現するためのExtension。 JP Co
 * value[x] only Coding
 * valueCoding from $JP_MedicalFeeScoreType_VS (extensible)
 * valueCoding.system ^definition = "点数表番号の名前空間を識別するURIを指定。固定値。"
-* valueCoding.code ^definition = "点数表コード１桁「1：医科」、「3：歯科」、「4：調剤」、「5：老人保健施設」、「6：訪問看護ステーション」」。"
+* valueCoding.code ^definition = "点数表コード１桁「1：医科」、「2：非保険検診施設（業界慣行）」、「3：歯科」、「4：調剤」、「6：訪問看護ステーション」、「9：その他（電話番号代用、業界慣行）」。"
 
 Extension: JP_Organization_InsuranceOrganizationNo
 Id: jp-organization-insuranceorganizationno
