@@ -277,6 +277,7 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ResearchStudy
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ResearchSubject
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_Common
+    - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_Order_Medication_Requesting
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_OrderCommon
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_OrderRequesting
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Specimen_Common

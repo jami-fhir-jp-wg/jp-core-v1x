@@ -1,0 +1,250 @@
+### 必須要素
+
+次のデータ項目は必須（**SHALL**）である。
+
+- status : オーダの状態
+- intent : オーダの意図（親プロファイルで"order"に固定される）
+- subject : 対象患者（subject.referenceないしsubject.identifierが必ず存在しなければならない）
+- category[first] : オーダ種別（[JP_ServiceRequest_OrderCategory_VS][JP_ServiceRequest_OrderCategory_VS]から、処方オーダは prescription、注射オーダは injection を指定する）
+
+### MustSupport
+
+本プロファイルで追加定義したMustSupportはない。親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）の定義に従う。
+
+### Extensions定義
+
+本プロファイルで追加定義した拡張はない。親プロファイルで定義されている次の拡張をそのまま使用する。
+
+|拡張|説明|定義|値型|
+|:----|:----|:----|:----|
+|依頼科|オーダを依頼した診療科を格納する拡張|[JP_Common_Department]|CodeableConcept|
+|入外区分|オーダの入外区分を格納する拡張|[JP_ServiceRequest_OrderType]|CodeableConcept|
+
+入外区分（入院／外来）と、処方区分における院内／院外の区別（`category[medicationCategory]`の OHI、OHO など）は別の観点であり、必要に応じて両方を記述する。
+
+### 制約一覧
+
+本プロファイルでは、親プロファイルの制約に加えて、以下の制約を満たさなければならない。
+
+| キー | 重大度 | 内容 | 式 |
+| --- | --- | --- | --- |
+| jp-servicerequest-medication-ordercategory | error | オーダ種別（JP_ServiceRequest_OrderCategory_CS）には、prescription（処方）またはinjection（注射）を指定しなければならない。 | `category.coding.where(system = 'http://jpfhir.jp/fhir/core/CodeSystem/JP_ServiceRequest_OrderCategory_CS').all(code = 'prescription' or code = 'injection')` |
+
+### 用語定義
+
+本プロファイルで追加定義した用語はない。オーダ種別には、親プロファイルで定義されている[JP_ServiceRequest_OrderCategory_VS][JP_ServiceRequest_OrderCategory_VS]（[JP_ServiceRequest_OrderCategory_CS][JP_ServiceRequest_OrderCategory_CS]）を使用する。
+
+## 注意事項
+
+### categoryの使い方
+
+`category`のスライシングと`first`スライスは親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）で定義されている。本プロファイルでは、`first`スライスの定義（値セットとバインディング強度）をそのまま使用し、処方区分／注射区分を格納する`medicationCategory`スライスを追加する。
+
+| スライス名 | 多重度 | 内容 | 値セット | 定義元 |
+| --- | --- | --- | --- | --- |
+| first | 1..1 | オーダ種別（処方／注射） | [JP_ServiceRequest_OrderCategory_VS][JP_ServiceRequest_OrderCategory_VS]（required） | 親プロファイル |
+| medicationCategory | 0..* | 処方区分または注射区分 | `JP_MedicationCategory_VS`（jpfhir-terminology、required） | 本プロファイル |
+
+#### オーダ種別（first）
+
+[JP_ServiceRequest_OrderCategory_VS][JP_ServiceRequest_OrderCategory_VS]には処方・注射以外のオーダ種別も含まれるが、本プロファイルでは次のいずれかのコードを指定する。いずれも[JP_ServiceRequest_OrderCategory_CS][JP_ServiceRequest_OrderCategory_CS]の「drug」（薬剤）の下位コードである。値セットの範囲は親プロファイルと同じであるが、これ以外のコードはインバリアント（jp-servicerequest-medication-ordercategory）によりエラーとなる。
+
+| code | display | 用途 |
+| --- | --- | --- |
+| prescription | 処方 | 処方オーダ（内服・外用など） |
+| injection | 注射 | 注射オーダ（注射・点滴・注入など） |
+
+#### 処方区分・注射区分（medicationCategory）
+
+[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`category`と同じコード体系を使用する。オーダ種別が「処方」の場合は処方区分を、「注射」の場合は注射区分を指定する。複数の観点（例：入院処方かつ定期処方）を表す場合は繰り返して指定する。
+
+| オーダ種別 | 主なコード体系 | コード例 |
+| --- | --- | --- |
+| 処方 | MERIT-9処方オーダ表7（`http://jpfhir.jp/fhir/core/CodeSystem/JP_MedicationCategoryMERIT9_CS`）、JHSP0007表（`http://jpfhir.jp/fhir/core/CodeSystem/JHSP0007`） | OHP 外来処方、OHO 院外処方、IHP 入院処方、ORD 定期処方、XTR 臨時処方、DCG 退院処方、BDP 持参薬処方 |
+| 注射 | JHSI0001表（`http://jpfhir.jp/fhir/core/CodeSystem/JHSI0001`）、MERIT-9処方オーダ表7 | FTP 定時処方、EMP 至急処方、PFP 事後処方、OTP 頓用処方、IHP 入院処方 |
+
+処方区分と注射区分は同じ値セットに含まれるため、スライスは1つ（medicationCategory）とし、どちらを指定するかはオーダ種別で判断する。本プロファイルでは、オーダ種別と区分コードの組み合わせを制約しない。
+
+#### バインディング強度
+
+`first`スライスは親プロファイルの定義（required）をそのまま使用する。`medicationCategory`スライスは固定値を持たず、バインドする値セットによってスライスを判別するため、required とした。なお、[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`category`は preferred であり、MedicationRequest側で値セット外のコードを使用している場合でも、本プロファイルの`medicationCategory`スライスには値セット内のコードを指定する必要がある。
+
+```json
+"category": [
+  {
+    "coding": [{
+      "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_ServiceRequest_OrderCategory_CS",
+      "code": "prescription",
+      "display": "処方"
+    }]
+  },
+  {
+    "coding": [{
+      "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_MedicationCategoryMERIT9_CS",
+      "code": "OHP",
+      "display": "外来処方"
+    }]
+  },
+  {
+    "coding": [{
+      "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_MedicationCategoryMERIT9_CS",
+      "code": "OHO",
+      "display": "院外処方"
+    }]
+  }
+]
+```
+
+### オーダIDの記述
+
+オーダIDは、親プロファイルの`identifier[orderID]`スライス（`type`にv2-0203の`PLAC`を指定）に記述する。配下のMedicationRequestとオーダ番号で対応付ける場合は、`requisition`にも同じオーダ番号を設定する。
+
+```json
+"identifier": [
+  {
+    "type": {
+      "coding": [{
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+        "code": "PLAC",
+        "display": "Placer Identifier"
+      }]
+    },
+    "system": "http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier",
+    "value": "1234567890"
+  }
+],
+"requisition": {
+  "system": "http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier",
+  "value": "1234567890"
+}
+```
+
+### 配下のMedicationRequestとの関連付け
+
+親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）では、オーダ単位と項目単位のリソースを`basedOn`で関連付ける使い方はFHIR基底仕様の本来の意図とは異なるとして採用せず、オーダの階層構造の具体的な記述方法を定めていない。ただし、ユースケースレベルのプロファイルでそのような使い方をすることは妨げないとしている。
+
+本プロファイルもこの方針に従い、配下のMedicationRequestとの関連を要素の制約として定義しない。本節で示す関連付けの方法は参考情報であり、本プロファイルへの準拠を判断する要件ではない。関連付けが必要な場合は、次のいずれかの方法で表現することができる。
+
+#### MedicationRequest.basedOnによる参照
+
+個々の[JP_MedicationRequest][JP_MedicationRequest]／[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`basedOn`から、本プロファイルに準拠したServiceRequestを参照する。両プロファイルの`basedOn`は`JP_ServiceRequest_Common`への参照を許容しており、本プロファイルはその派生であるため、追加の制約なしに利用できる。
+
+```json
+"basedOn": [
+  { "reference": "ServiceRequest/jp-servicerequest-order-medication-requesting-example-1" }
+]
+```
+
+あわせて、ServiceRequestの`requisition`とMedicationRequestの`groupIdentifier`に同じオーダ番号（system：`http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier`）を設定すると、参照を解決しなくても同じオーダに属するリソースを特定できる。なお、MedicationRequestの`identifier[requestIdentifier]`には、オーダ番号を接頭部に持つ薬剤ごとの識別子（例：オーダ番号`1234567890`に対して`1234567890.1.1`）を設定する。
+
+```json
+"groupIdentifier": {
+  "system": "http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier",
+  "value": "1234567890"
+}
+```
+
+この方法では参照の向きが子（MedicationRequest）から親（ServiceRequest）になるため、親のServiceRequestを取得しただけでは配下のMedicationRequestを辿ることができない。親と子をまとめて取得する場合は、`_revinclude`を用いて検索する必要がある（サーバーが`_revinclude`に対応している場合に限る）。
+
+```
+GET [base]/ServiceRequest?_id=jp-servicerequest-order-medication-requesting-example-1&_revinclude=MedicationRequest:based-on
+```
+
+#### orderDetailの拡張による参照
+
+ServiceRequest側から配下のMedicationRequestを参照する必要がある場合は、`orderDetail`に拡張を追加し、MedicationRequestへの参照を格納する方法が考えられる。この方法では、親のServiceRequestを取得するだけで配下のMedicationRequestへの参照が得られ、`_include`での取得も可能になる。
+
+この拡張はJP Coreでは定義していないため、利用する場合は派生プロファイルで定義すること。なお、`orderDetail`を使用する場合は、基底仕様の制約（prr-1）により`code`も設定する必要がある。
+
+以下は、拡張URLを`http://example.org/fhir/StructureDefinition/servicerequest-orderdetail-medicationrequest`（例示用）とし、1つのMedicationRequestにつき1つの`orderDetail`を設定した記述例である。
+
+```json
+{
+  "resourceType": "ServiceRequest",
+  "id": "example-orderdetail",
+  "meta": {
+    "profile": [
+      "http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_Order_Medication_Requesting"
+    ]
+  },
+  "identifier": [
+    {
+      "type": {
+        "coding": [{
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+          "code": "PLAC"
+        }]
+      },
+      "system": "http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier",
+      "value": "1234567890"
+    }
+  ],
+  "requisition": {
+    "system": "http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier",
+    "value": "1234567890"
+  },
+  "status": "active",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [{
+        "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_ServiceRequest_OrderCategory_CS",
+        "code": "prescription",
+        "display": "処方"
+      }]
+    }
+  ],
+  "code": {
+    "text": "処方オーダ"
+  },
+  "orderDetail": [
+    {
+      "extension": [{
+        "url": "http://example.org/fhir/StructureDefinition/servicerequest-orderdetail-medicationrequest",
+        "valueReference": {
+          "reference": "MedicationRequest/jp-medicationrequest-example-1"
+        }
+      }],
+      "text": "RP1 ムコダイン錠２５０ｍｇ"
+    },
+    {
+      "extension": [{
+        "url": "http://example.org/fhir/StructureDefinition/servicerequest-orderdetail-medicationrequest",
+        "valueReference": {
+          "reference": "MedicationRequest/jp-medicationrequest-example-2"
+        }
+      }],
+      "text": "RP2 パンスポリンＴ錠１００　１００ｍｇ"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/jp-patient-example-1"
+  },
+  "authoredOn": "2026-04-01T10:00:00+09:00"
+}
+```
+
+### その他
+
+- 基底のServiceRequestは「1つのリソースで1つの処置を要求する」ことを前提とする。本プロファイルでは、1つのServiceRequestで1件の処方オーダまたは注射オーダ（オーダ単位）を表し、オーダ内の個々の薬剤指示はMedicationRequestで表す。
+- `code`は本プロファイルでは制約しない。オーダ名称などを表す場合は`code.text`を使用してよい。
+- 親プロファイルで定義されている属性（優先度、実施予定日時、依頼日時、依頼者、依頼病名、適用保険、依頼コメントなど）は、そのまま使用する。
+
+## 利用方法
+
+#### 検索パラメータ
+
+[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]で定義されている検索パラメータが利用される。本プロファイルでの主な利用例を以下に示す。
+
+| パラメータ | 型 | 説明 | 例 |
+| --- | --- | --- | --- |
+| identifier | token | オーダIDによる検索 | GET [base]/ServiceRequest?identifier=http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier\|1234567890 |
+| category | token | オーダ種別、処方区分／注射区分による検索 | GET [base]/ServiceRequest?category=http://jpfhir.jp/fhir/core/CodeSystem/JP_ServiceRequest_OrderCategory_CS\|prescription |
+| requisition | token | オーダ番号による検索 | GET [base]/ServiceRequest?requisition=http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier\|1234567890 |
+
+### サンプル
+
+* [**処方オーダ**][jp-servicerequest-order-medication-requesting-example-1]
+* [**注射オーダ**][jp-servicerequest-order-medication-requesting-example-2]
+
+{% include markdown-link-references.md %}
