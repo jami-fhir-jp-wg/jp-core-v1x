@@ -119,6 +119,23 @@
 }
 ```
 
+### 処方箋コメントの記述
+
+処方オーダ・注射オーダ全体に係るコメント（処方箋コメント）は、`note`に記述する。親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）で「依頼コメント」として定義されている`note`を、本プロファイルでは処方箋コメントとして使用する。
+
+個々の薬剤に係るコメントは、本プロファイルではなく、[JP_MedicationRequest][JP_MedicationRequest]または[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`note`に記述する。
+
+| コメントの対象 | 記述先 |
+| --- | --- |
+| 処方オーダ・注射オーダ全体（処方箋コメント） | 本プロファイルの`note` |
+| 個々の薬剤 | JP_MedicationRequest／JP_MedicationRequest_Injectionの`note` |
+
+```json
+"note": [
+  { "text": "腎機能低下のため、用量調整済み" }
+]
+```
+
 ### 配下のMedicationRequestとの関連付け
 
 親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）では、オーダ単位と項目単位のリソースを`basedOn`で関連付ける使い方はFHIR基底仕様の本来の意図とは異なるとして採用せず、オーダの階層構造の具体的な記述方法を定めていない。ただし、ユースケースレベルのプロファイルでそのような使い方をすることは妨げないとしている。
@@ -241,7 +258,7 @@ ServiceRequest側から配下のMedicationRequestを参照する必要がある�
 
 - 基底のServiceRequestは「1つのリソースで1つの処置を要求する」ことを前提とする。本プロファイルでは、1つのServiceRequestで1件の処方オーダまたは注射オーダ（オーダ単位）を表し、オーダ内の個々の薬剤指示はMedicationRequestで表す。
 - `code`は本プロファイルでは制約しない。オーダ名称などを表す場合は`code.text`を使用してよい。
-- 親プロファイルで定義されている属性（優先度、実施予定日時、依頼日時、依頼者、依頼病名、適用保険、依頼コメントなど）は、そのまま使用する。
+- 親プロファイルで定義されている属性（優先度、実施予定日時、依頼日時、依頼者、依頼病名、適用保険など）は、そのまま使用する。ただし、`note`は依頼コメントではなく処方箋コメントとして使用する（「処方箋コメントの記述」を参照）。
 
 ## 利用方法
 

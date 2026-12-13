@@ -19,6 +19,7 @@ Usage: #example
 * subject = Reference(Patient/jp-patient-example-1)
 * authoredOn = "2026-04-01T10:00:00+09:00"
 * requester = Reference(Practitioner/jp-practitioner-example-female-1)
+* note.text = "腎機能低下のため、用量調整済み"
 
 Instance: jp-servicerequest-order-medication-requesting-example-2
 InstanceOf: JP_ServiceRequest_Order_Medication_Requesting
@@ -41,3 +42,4 @@ Usage: #example
 * subject = Reference(Patient/jp-patient-example-1)
 * authoredOn = "2026-04-01T09:00:00+09:00"
 * requester = Reference(Practitioner/jp-practitioner-example-female-1)
+* note.text = "末梢ルートから投与すること"
