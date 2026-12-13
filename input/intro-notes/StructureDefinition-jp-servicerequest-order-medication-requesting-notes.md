@@ -20,7 +20,7 @@
 |依頼科|オーダを依頼した診療科を格納する拡張|[JP_Common_Department]|CodeableConcept|
 |入外区分|オーダの入外区分を格納する拡張|[JP_ServiceRequest_OrderType]|CodeableConcept|
 
-入外区分（入院／外来）と、処方区分における院内／院外の区別（`category[medicationCategory]`の OHI、OHO など）は別の観点であり、必要に応じて両方を記述する。
+入外区分（入院／外来）と、処方区分における院内／院外の区別（`category[second]`の OHI、OHO など）は別の観点であり、必要に応じて両方を記述する。
 
 ### 制約一覧
 
@@ -38,12 +38,12 @@
 
 ### categoryの使い方
 
-`category`のスライシングと`first`スライスは親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）で定義されている。本プロファイルでは、`first`スライスの定義（値セットとバインディング強度）をそのまま使用し、処方区分／注射区分を格納する`medicationCategory`スライスを追加する。
+`category`のスライシングと`first`スライスは親プロファイル（[JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]）で定義されている。本プロファイルでは、`first`スライスの定義（値セットとバインディング強度）をそのまま使用し、処方区分／注射区分を格納する`second`スライスを追加する。
 
 | スライス名 | 多重度 | 内容 | 値セット | 定義元 |
 | --- | --- | --- | --- | --- |
 | first | 1..1 | オーダ種別（処方／注射） | [JP_ServiceRequest_OrderCategory_VS][JP_ServiceRequest_OrderCategory_VS]（required） | 親プロファイル |
-| medicationCategory | 0..* | 処方区分または注射区分 | `JP_MedicationCategory_VS`（jpfhir-terminology、required） | 本プロファイル |
+| second | 0..* | 処方区分または注射区分 | `JP_MedicationCategory_VS`（jpfhir-terminology、required） | 本プロファイル |
 
 #### オーダ種別（first）
 
@@ -54,7 +54,7 @@
 | prescription | 処方 | 処方オーダ（内服・外用など） |
 | injection | 注射 | 注射オーダ（注射・点滴・注入など） |
 
-#### 処方区分・注射区分（medicationCategory）
+#### 処方区分・注射区分（second）
 
 [JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`category`と同じコード体系を使用する。オーダ種別が「処方」の場合は処方区分を、「注射」の場合は注射区分を指定する。複数の観点（例：入院処方かつ定期処方）を表す場合は繰り返して指定する。
 
@@ -63,11 +63,11 @@
 | 処方 | MERIT-9処方オーダ表7（`http://jpfhir.jp/fhir/core/CodeSystem/JP_MedicationCategoryMERIT9_CS`）、JHSP0007表（`http://jpfhir.jp/fhir/core/CodeSystem/JHSP0007`） | OHP 外来処方、OHO 院外処方、IHP 入院処方、ORD 定期処方、XTR 臨時処方、DCG 退院処方、BDP 持参薬処方 |
 | 注射 | JHSI0001表（`http://jpfhir.jp/fhir/core/CodeSystem/JHSI0001`）、MERIT-9処方オーダ表7 | FTP 定時処方、EMP 至急処方、PFP 事後処方、OTP 頓用処方、IHP 入院処方 |
 
-処方区分と注射区分は同じ値セットに含まれるため、スライスは1つ（medicationCategory）とし、どちらを指定するかはオーダ種別で判断する。本プロファイルでは、オーダ種別と区分コードの組み合わせを制約しない。
+処方区分と注射区分は同じ値セットに含まれるため、スライスは1つ（second）とし、どちらを指定するかはオーダ種別で判断する。本プロファイルでは、オーダ種別と区分コードの組み合わせを制約しない。
 
 #### バインディング強度
 
-`first`スライスは親プロファイルの定義（required）をそのまま使用する。`medicationCategory`スライスは固定値を持たず、バインドする値セットによってスライスを判別するため、required とした。なお、[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`category`は preferred であり、MedicationRequest側で値セット外のコードを使用している場合でも、本プロファイルの`medicationCategory`スライスには値セット内のコードを指定する必要がある。
+`first`スライスは親プロファイルの定義（required）をそのまま使用する。`second`スライスは固定値を持たず、バインドする値セットによってスライスを判別するため、required とした。なお、[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`category`は preferred であり、MedicationRequest側で値セット外のコードを使用している場合でも、本プロファイルの`second`スライスには値セット内のコードを指定する必要がある。
 
 ```json
 "category": [
@@ -144,7 +144,9 @@
 }
 ```
 
-この方法では参照の向きが子（MedicationRequest）から親（ServiceRequest）になるため、親のServiceRequestを取得しただけでは配下のMedicationRequestを辿ることができない。親と子をまとめて取得する場合は、`_revinclude`を用いて検索する必要がある（サーバーが`_revinclude`に対応している場合に限る）。
+この方法では参照の向きが子（MedicationRequest）から親（ServiceRequest）になるため、親のServiceRequestを取得しただけでは配下のMedicationRequestを辿ることができない。親と子をまとめて取得する場合は、`_revinclude`を用いて検索する必要がある。
+
+ただし、FHIR R4（4.0.1）ではMedicationRequestに`based-on`検索パラメータが定義されていない（R5で追加された）。このため、`_revinclude`を用いる場合は、サーバー側で`MedicationRequest.basedOn`を対象とするSearchParameterを定義し、あわせて`_revinclude`に対応している必要がある。以下は、そのようなSearchParameterを`based-on`という名前で定義した場合の例である。
 
 ```
 GET [base]/ServiceRequest?_id=jp-servicerequest-order-medication-requesting-example-1&_revinclude=MedicationRequest:based-on
@@ -152,7 +154,7 @@ GET [base]/ServiceRequest?_id=jp-servicerequest-order-medication-requesting-exam
 
 #### orderDetailの拡張による参照
 
-ServiceRequest側から配下のMedicationRequestを参照する必要がある場合は、`orderDetail`に拡張を追加し、MedicationRequestへの参照を格納する方法が考えられる。この方法では、親のServiceRequestを取得するだけで配下のMedicationRequestへの参照が得られ、`_include`での取得も可能になる。
+ServiceRequest側から配下のMedicationRequestを参照する必要がある場合は、`orderDetail`に拡張を追加し、MedicationRequestへの参照を格納する方法が考えられる。この方法では、親のServiceRequestを取得するだけで配下のMedicationRequestへの参照が得られる。なお、`_include`で配下のMedicationRequestをまとめて取得する場合は、この拡張の参照を対象とするSearchParameterもあわせて定義する必要がある。
 
 この拡張はJP Coreでは定義していないため、利用する場合は派生プロファイルで定義すること。なお、`orderDetail`を使用する場合は、基底仕様の制約（prr-1）により`code`も設定する必要がある。
 
@@ -232,7 +234,7 @@ ServiceRequest側から配下のMedicationRequestを参照する必要がある�
 
 ## 利用方法
 
-#### 検索パラメータ
+### 検索パラメータ
 
 [JP_ServiceRequest_OrderCommon][JP_ServiceRequest_OrderCommon]で定義されている検索パラメータが利用される。本プロファイルでの主な利用例を以下に示す。
 
