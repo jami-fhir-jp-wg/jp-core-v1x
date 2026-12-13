@@ -22,7 +22,7 @@
 
 ## 関連するリソースとの関係性
 
-本プロファイルでは、配下の[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]との関連を要素の制約として定義しない。関連付けの方法は、注意事項の「配下のMedicationRequestとの関連付け」を参照のこと。
+本プロファイルでは、配下の[JP_MedicationRequest][JP_MedicationRequest]および[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]との関連を要素の制約として定義しない。関連付けの方法は、注意事項の「オーダの階層構造の記述方法について」を参照のこと。
 
 ## プロファイル定義
 
