@@ -127,7 +127,16 @@
 
 #### MedicationRequest.basedOnによる参照
 
-個々の[JP_MedicationRequest][JP_MedicationRequest]／[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]の`basedOn`から、本プロファイルに準拠したServiceRequestを参照する。両プロファイルの`basedOn`は`JP_ServiceRequest_Common`への参照を許容しており、本プロファイルはその派生であるため、追加の制約なしに利用できる。
+個々の[JP_MedicationRequest][JP_MedicationRequest]／[JP_MedicationRequest_Injection][JP_MedicationRequest_Injection]（子）から、本プロファイルに準拠したServiceRequest（親）を関連付ける。関連付けの表現として、次の2つの例を示す。**どちらか一方を採用すればよく**、両方を設定する必要はない（両方を設定してもよい）。
+
+* 例1：`basedOn`による参照（リソースの参照で関連付ける）
+* 例2：`requisition`と`groupIdentifier`によるオーダ番号の一致（識別子で関連付ける）
+
+いずれの例も、参照や識別子の向きは子（MedicationRequest）から親（ServiceRequest）になるため、親のServiceRequestを取得しただけでは配下のMedicationRequestを辿ることができない。
+
+##### 例1：basedOnによる参照
+
+MedicationRequestの`basedOn`から、本プロファイルに準拠したServiceRequestを参照する。両プロファイルの`basedOn`は`JP_ServiceRequest_Common`への参照を許容しており、本プロファイルはその派生であるため、追加の制約なしに利用できる。
 
 ```json
 "basedOn": [
@@ -135,7 +144,15 @@
 ]
 ```
 
-あわせて、ServiceRequestの`requisition`とMedicationRequestの`groupIdentifier`に同じオーダ番号（system：`http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier`）を設定すると、参照を解決しなくても同じオーダに属するリソースを特定できる。なお、MedicationRequestの`identifier[requestIdentifier]`には、オーダ番号を接頭部に持つ薬剤ごとの識別子（例：オーダ番号`1234567890`に対して`1234567890.1.1`）を設定する。
+親と子をまとめて取得する場合は、`_revinclude`を用いて検索する必要がある（サーバーが`_revinclude`に対応している場合に限る）。
+
+```
+GET [base]/ServiceRequest?_id=jp-servicerequest-order-medication-requesting-example-1&_revinclude=MedicationRequest:based-on
+```
+
+##### 例2：requisitionとgroupIdentifierによるオーダ番号の一致
+
+ServiceRequestの`requisition`とMedicationRequestの`groupIdentifier`に同じオーダ番号（system：`http://jpfhir.jp/fhir/core/IdSystem/resourceInstance-identifier`）を設定する。リソースの参照を用いないため、参照を解決しなくても同じオーダに属するリソースを特定できる。
 
 ```json
 "groupIdentifier": {
@@ -144,13 +161,7 @@
 }
 ```
 
-この方法では参照の向きが子（MedicationRequest）から親（ServiceRequest）になるため、親のServiceRequestを取得しただけでは配下のMedicationRequestを辿ることができない。親と子をまとめて取得する場合は、`_revinclude`を用いて検索する必要がある。
-
-ただし、FHIR R4（4.0.1）ではMedicationRequestに`based-on`検索パラメータが定義されていない（R5で追加された）。このため、`_revinclude`を用いる場合は、サーバー側で`MedicationRequest.basedOn`を対象とするSearchParameterを定義し、あわせて`_revinclude`に対応している必要がある。以下は、そのようなSearchParameterを`based-on`という名前で定義した場合の例である。
-
-```
-GET [base]/ServiceRequest?_id=jp-servicerequest-order-medication-requesting-example-1&_revinclude=MedicationRequest:based-on
-```
+いずれの例を採用する場合も、MedicationRequestの`identifier[requestIdentifier]`には、オーダ番号を接頭部に持つ薬剤ごとの識別子（例：オーダ番号`1234567890`に対して`1234567890.1.1`）を設定する。
 
 #### orderDetailの拡張による参照
 
