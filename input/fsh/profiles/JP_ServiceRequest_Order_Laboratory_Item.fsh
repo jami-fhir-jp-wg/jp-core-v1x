@@ -67,12 +67,12 @@ intent はオーダの種類を表す要素であり、依頼単位と個別検�
 * category[laboratory] ^definition = "検体検査の依頼であることを示す区分。"
 * category[laboratory] ^comment = "【JP Core仕様】結果として返される Observation（JP_Observation_LabResult）の category と同じコード表（JP Core Simple Observation Category CodeSystem）を使用し、laboratory に固定する。"
 //
-* priority ^short = "緊急度（routine | urgent | asap | stat）【詳細参照】"
-* priority ^comment = "【JP Core仕様】値セット（RequestPriority）は required であり、値は変更できない。日本の運用との対応は次を目安とする。
-・routine：通常
-・urgent：至急
-・stat：緊急（最優先で実施する）
-・asap：urgent より優先し、stat ほどではない依頼。日本の運用で該当する区分がない場合は使用しなくてよい。
+* priority ^short = "優先度（routine | urgent | asap | stat）【詳細参照】"
+* priority ^comment = "【JP Core仕様】値セット（RequestPriority）は required であり、値は変更できない。優先度は routine、urgent、asap、stat の順に高くなる。日本の運用との対応は次を目安とする。
+・routine：通常（HL7 v2 の R）
+・urgent：至急（HL7 v2 には対応する値がない）
+・asap：As Soon As Possible（可能な限り早く）。urgent より優先し、stat ほどではない依頼（HL7 v2 の A）。日本の運用で該当する区分がない場合は使用しなくてよい。
+・stat：緊急（最優先で直ちに実施する。HL7 v2 の S）
 省略した場合は routine とみなす。"
 //
 * code 1..
@@ -115,9 +115,9 @@ intent はオーダの種類を表す要素であり、依頼単位と個別検�
 //
 * specimen ^short = "検体【詳細参照】"
 * specimen ^comment = "【JP Core仕様】採取済みの検体に対して依頼する場合に、その検体（JP_Specimen_Common）を参照する。
-依頼時点で検体が未採取の場合は設定せず、Specimen リソース側から ServiceRequest を参照する。"
+依頼時点で検体が未採取の場合は、参照先の Specimen リソースがまだ存在しないため設定しない。採取後に作成する Specimen の request から本プロファイルのインスタンスを参照する。"
 //
-* bodySite ^comment = "【JP Core仕様】検体検査では、JLAC10 の材料コードなど code に検体や部位が含まれることが多いため、通常は使用しない。code から部位が分からない場合にのみ使用する。"
+* bodySite ^comment = "【JP Core仕様】検体検査では、JLAC10 や JLAC11 の材料コードなど code に検体や部位が含まれることが多いため、通常は使用しない。code から部位が分からない場合にのみ使用する。"
 //
 * reasonCode ^short = "検査目的、依頼病名【詳細参照】"
 * reasonCode ^definition = "検査を依頼する理由。検査目的や依頼病名をコードまたはテキストで表現する。"

@@ -38,16 +38,16 @@
 | specimen | 採取済みの検体に対する依頼の場合のみ、[JP_Specimen_Common][JP_Specimen_Common]を参照する |
 | note | 検査部門への連絡事項など、他の要素で表現できない依頼コメント |
 
-### priority（緊急度）
+### priority（優先度）
 
-priority の値セット（[RequestPriority](http://hl7.org/fhir/R4/valueset-request-priority.html)）は binding が required のため、値は変更できない。HL7 v2 と同じ体系である。日本の運用との対応は次を目安とする。
+priority の値セット（[RequestPriority](http://hl7.org/fhir/R4/valueset-request-priority.html)）は binding が required のため、値は変更できない。優先度は routine、urgent、asap、stat の順に高くなる。HL7 v2（表 0027 Priority）では STAT、ASAP、Routine などの値を使い、urgent に当たる値はない。日本の運用との対応は次を目安とする。
 
-| 値 | 日本の運用 | 補足 |
-| --- | --- | --- |
-| routine | 通常 | 省略時は routine とみなす |
-| urgent | 至急 | |
-| asap | ― | urgent より優先し、stat ほどではない依頼。該当する運用がない場合は使用しなくてよい |
-| stat | 緊急 | 最優先で実施する |
+| 値 | 意味 | HL7 v2 | 日本の運用 | 補足 |
+| --- | --- | --- | --- | --- |
+| routine | 通常 | R（Routine） | 通常 | 省略時は routine とみなす |
+| urgent | 至急（routine より優先） | ― | 至急 | HL7 v2 には対応する値がない |
+| asap | As Soon As Possible（可能な限り早く。urgent より優先） | A（ASAP） | ― | 該当する運用がない場合は使用しなくてよい |
+| stat | 緊急（最優先で直ちに実施） | S（STAT） | 緊急 | |
 
 ## 記述例について
 

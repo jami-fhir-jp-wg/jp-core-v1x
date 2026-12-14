@@ -23,7 +23,7 @@ Usage: #example
 Instance: jp-servicerequest-order-laboratory-item-example-2
 InstanceOf: JP_ServiceRequest_Order_Laboratory_Item
 Title: "JP Core ServiceRequest Order Laboratory Item Example 個別検査項目（クレアチニン）"
-Description: "検体検査の個別検査項目に項目を付加したサンプル。必須要素に加え、検体検査の依頼で使用する任意要素（緊急度、検査目的、依頼病名、依頼者、検体など）を設定している。すべての要素の設定を求めるものではなく、検査項目がクレアチニンであることにも特別な意味はない。"
+Description: "検体検査の個別検査項目に項目を付加したサンプル。必須要素に加え、検体検査の依頼で使用する任意要素（優先度、検査目的、依頼病名、依頼者、検体など）を設定している。すべての要素の設定を求めるものではなく、検査項目がクレアチニンであることにも特別な意味はない。"
 Usage: #example
 * identifier[0].system = "http://example.org/abc-hospital/fhir/ServiceRequest/orderItemNo"
 * identifier[=].value = "000000000012345_12345678_023_03015"
