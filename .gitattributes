@@ -1,0 +1,7 @@
+# 改行コードの固定 (#1115)
+# Windows (core.autocrlf=true) でチェックアウトしても、シェルスクリプトは LF のまま展開する。
+# CRLF だと Docker コンテナ (Linux) 上で bash が `$'\r': command not found` 等で失敗するため。
+*.sh text eol=lf
+
+# バッチファイルは cmd.exe のラベル/goto 解釈の都合で CRLF で展開する。
+*.bat text eol=crlf
