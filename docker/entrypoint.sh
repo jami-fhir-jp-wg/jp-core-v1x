@@ -11,7 +11,23 @@ rm -rf /root/.fhir/packages/packages.ini
 find /root/.fhir/packages -name "*.lock" -delete 2>/dev/null || true
 find /root/.fhir/packages -type d -name "#*" -exec rm -rf {} + 2>/dev/null || true
 
-cd /repository
+# リポジトリ (/source) を作業用ボリューム (/repository) へ同期する。
+# Docker Desktop の bind mount は I/O が遅いため、ビルドはボリューム上で行う。
+# ビルド生成物 (input-cache 等) は同期対象から除外し、ボリューム内に残して次回のビルドで再利用する。
+echo "Syncing source to work volume..."
+if ! rsync -rlt --delete --omit-dir-times --no-perms --no-owner --no-group \
+    --exclude='/.git' \
+    --exclude='/output/' \
+    --exclude='/temp/' \
+    --exclude='/input-cache/' \
+    --exclude='/fsh-generated/' \
+    --exclude='/node_modules/' \
+    /source/ /repository/; then
+    echo "Failed to sync source. Please check that the repository is mounted at /source."
+    exit 1
+fi
+
+cd /repository || exit 1
 bash _updatePublisher.sh -y
 
 echo "Running IG Publisher..."
@@ -22,6 +38,18 @@ result=$?
 if [ $result -ne 0 ]; then
     echo "An error occurred. Please check the process."
     exit $result
-else
-    echo "Compilation completed successfully. Exiting."
 fi
+
+# ビルド結果をホストの output フォルダ (/destination) へコピーする
+echo "Copying output to host..."
+if [ ! -d /repository/output ]; then
+    echo "Output folder was not generated. Please check the process."
+    exit 1
+fi
+if ! rsync -rlt --delete --omit-dir-times --no-perms --no-owner --no-group \
+    /repository/output/ /destination/; then
+    echo "Failed to copy output. Please check the process."
+    exit 1
+fi
+
+echo "Compilation completed successfully. Exiting."
