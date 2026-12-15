@@ -190,6 +190,8 @@ REM goto dl_script_5
 REM :upd_script_4
 REM start copy /y "_genonce.new.sh" "_genonce.sh" ^&^& del "_genonce.new.sh" ^&^& exit
 
+REM _genonce.sh / _gencontinuous.sh / _updatePublisher.sh are maintained by this project.
+REM Do not overwrite them with the HL7 distribution (downloads are intentionally disabled).
 :dl_script_5
 REM ECHO Updating _gencontinuous.sh
 REM call POWERSHELL -command if ('System.Net.WebClient' -as [type]) {(new-object System.Net.WebClient).DownloadFile(\"%gencont_sh_url%\",\"_gencontinuous.new.sh\") } else { Invoke-WebRequest -Uri "%gencont_sh_url%" -Outfile "_gencontinuous.sh" }

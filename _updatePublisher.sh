@@ -116,6 +116,7 @@ if [[ $skipPrompts == true ]] || [[ $response =~ ^[yY].*$ ]]; then
   rm /tmp/_gencontinuous.new
 
 # シェルファイルをカスタマイズしているため、ダウンロード部分はコメントアウト
+# (_genonce.sh / _gencontinuous.sh / _updatePublisher.sh はプロジェクト独自管理のため、HL7 配布版で上書きしない)
 #   curl -L $gencont_sh_url -o /tmp/_gencontinuous.new
 #   cp /tmp/_gencontinuous.new _gencontinuous.sh
 #   rm /tmp/_gencontinuous.new
