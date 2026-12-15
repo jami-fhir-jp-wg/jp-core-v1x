@@ -29,14 +29,18 @@
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/Practitioner?identifier=urn:oid:1.2.392.100495.20.3.41.11312345670\|789 |
-| SHALL            | name          | string | GET [base]/Practitioner?name=山田                            |
+| SHOULD           | identifier    | token  | GET [base]/Practitioner?identifier=urn:oid:1.2.392.100495.20.3.41.11312345670\|789 |
+| SHOULD           | name          | string | GET [base]/Practitioner?name=山田                            |
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、医療従事者番号などの識別子によるPractitionerの検索をサポートしなければならない（**SHALL**）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、医療従事者番号などの識別子によるPractitionerの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Practitioner?identifier={system|}[token]
@@ -52,8 +56,8 @@
 
    
 
-2. name 検索パラメータを使用して、任意の名前パートによる文字列検索をサポートしなければならない（**SHALL**）
-S
+2. name 検索パラメータを使用して、任意の名前パートによる文字列検索をサポートすることが望ましい（**SHOULD**）
+
    ```
    GET [base]/Practitioner?name={string}
    ```
@@ -65,10 +69,6 @@ S
    ```
 
    名前（姓:family、名:given、またはテキスト:text）が一致するPractitionerリソースを含むBundleを検索する。
-
-##### 推奨検索パラメータ
-
-推奨検索パラメータ(**SHOULD**)は定義しない。
 
 ### サンプル
 

@@ -29,6 +29,11 @@ JP Coreを派生したサイトでは、アクタ毎にこれらの機能定義�
 FHIR BASEにある定義済み検索パラメータ([Defined Search Parameters](https://www.hl7.org/fhir/R4/searchparameter-registry.html))や[JP Coreで定義された検索パラメータ](group-searchParameter.html)の中より、適合するものがないかを確認しあればこれを採用する。
 もし適合するものが見つからない場合、独自にSearch Parameterを定義した上で追加する。
 
+#### 期待度(Conformance)の設定
+各検索パラメータには、capabilitystatement-expectation拡張により期待度（SHALL / SHOULD / MAY）を設定する。検索パラメータを必須（**SHALL**）とする場合は、検索対象の要素がプロファイル上でMustSupportとして定義されていなければならない。
+
+JP CoreではMustSupportの付与を原則として派生プロジェクトに委ねているため、JP CoreのCapabilityStatementでは、対象プロファイルの全てでMustSupportが付与されている要素に対応する検索パラメータのみを必須（**SHALL**）とし、それ以外は推奨（**SHOULD**）以下としている。派生実装ガイドでCapabilityStatementを作成する際は、MustSupportを付与した要素に対応する検索パラメータについて、期待度をSHALLに引き上げることを検討すること。詳細は[Must SupportとCardinality(多重度)のルール](guide-mustSupportCardinality.html)を参照のこと。
+
 ## Capability Statementの実装例
 * ユースケース<br/>
 リソースデータを提供するServerに対して、Clientに対して検索機能をする。

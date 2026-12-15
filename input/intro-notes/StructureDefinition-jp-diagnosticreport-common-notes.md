@@ -22,7 +22,7 @@ SS-MIX2等からのデータ移行における互換性担保のためにCT検�
 | MAY | conclusion | token | コード化されたレポートの conclusion (interpretation/impression) | DiagnosticReport.conclusionCode |
 | MAY | date | date | レポート作成日 | DiagnosticReport.effectiveDate |
 | MAY | encounter | reference | オーダが発行された際の Encounter | DiagnosticReport.encounter ([Encounter][JP_Encounter]) |
-| SHALL | identifier | token | レポートの identifier（識別子） | DiagnosticReport.identifier |
+| SHOULD | identifier | token | レポートの identifier（識別子） | DiagnosticReport.identifier |
 | SHOULD | issued | date | レポート発行日（確定日） | DiagnosticReport.issued |
 | MAY | media | reference | 画像への参照 | DiagnosticReport.media.link ([Media](https://www.hl7.org/fhir/R4/media.html)) |
 | SHOULD | patient | reference | レポートの対象患者 | DiagnosticReport.subject.where(resolve() is Patient) ([Patient][JP_Patient]) |
@@ -34,9 +34,13 @@ SS-MIX2等からのデータ移行における互換性担保のためにCT検�
 
 #### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるDiagnosticReportの検索をサポートしなければならない（**SHALL**）
+#### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるDiagnosticReportの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/DiagnosticReport?identifier={system|}[token]

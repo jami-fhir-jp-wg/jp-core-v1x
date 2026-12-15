@@ -30,7 +30,7 @@ Mediaリソースには、いくつかのdate/timesが含まれている。
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL | identifier | token | `GET [base]/media?identifier=http://samplehospital.org/fhir/endoscopysystem/imaging-orders/202304250945280001` |
+| SHOULD | identifier | token | `GET [base]/media?identifier=http://samplehospital.org/fhir/endoscopysystem/imaging-orders/202304250945280001` |
 | MAY | patient | reference | `GET [base]/media?patient=123` |
 | MAY | patient,modality | reference,token | `GET [base]/media?patient=123&modality=ES` |
 | MAY | patient,created | reference,date | `GET [base]/media?patient=123&created=eq2021-06-25` |
@@ -38,7 +38,11 @@ Mediaリソースには、いくつかのdate/timesが含まれている。
 
 #### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+#### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
 
 - identifier
 

@@ -22,11 +22,15 @@
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token      | GET [base]/Specimen?identifier=http://myhospital.com/fhir/specimen\|123 |
+| SHOULD           | identifier    | token      | GET [base]/Specimen?identifier=http://myhospital.com/fhir/specimen\|123 |
 
 ##### 必須検索パラメータ
 
-本プロファイルに準拠するためには、以下の検索パラメータをサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい（**SHOULD**）。
 
 1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりSpecimenを検索
 
@@ -39,10 +43,6 @@
    ```
 
    指定された識別子に一致するSpecimenリソースを含むBundleを検索する。
-
-##### 推奨検索パラメータ
-
-本プロファイルでサポートが推奨される（SHOULD）検索パラメータはない。
 
 ##### 追加検索パラメータ
 

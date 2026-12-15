@@ -56,16 +56,20 @@ MedicationAdministrationリソースでは、依頼元のMedicationRequestリソ
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/MedicationAdministration?identifier=http://myhospital.com/fhir/medication\|1234567890 |
+| SHOULD           | identifier    | token  | GET [base]/MedicationAdministration?identifier=http://myhospital.com/fhir/medication\|1234567890 |
 | SHOULD            | patient      | reference | GET [base]/MedicationAdministration?patient=123456   |
 | SHOULD           | patient,effective-time | reference,date  | GET [base]/MedicationAdministration?patient=123456&effective-time=eq2013-01-14 |
 | MAY           | effective-time,code,performer,request | date,token,reference,reference | GET [base]/MedicationAdministration?code=http://medis.or.jp/CodeSystem/master-HOT9\|105271807  |
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationAdministrationの検索をサポートしなければならない（SHALL）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationAdministrationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/MedicationAdministration?identifier={system|}[token]
@@ -78,11 +82,6 @@ MedicationAdministrationリソースでは、依頼元のMedicationRequestリソ
    ```
 
    指定された識別子に一致するMedicationAdministrationリソースを含むBundleを検索する。
-   
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. patient 検索パラメータを使用して、患者のリファレンス情報によるMedicationAdministrationの検索をサポートすることが望ましい（**SHOULD**）
 

@@ -24,7 +24,7 @@ JP Encounter リソースで使用される拡張は次の通りである。
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/Encounter?identifier=http://hl7.org/fhir/sid/jpsys\|123456 |
+| SHOULD           | identifier    | token  | GET [base]/Encounter?identifier=http://hl7.org/fhir/sid/jpsys\|123456 |
 | SHOULD           | patient    | reference  | GET [base]/Encounter?patient=Patient/123456 |
 | SHOULD           | date, patient    | date, reference  | GET [base]/Encounter?date=eq2021-04-15&patient=Patient/123456  |
 | SHOULD           | class, patient    | token, reference  | GET [base]/Encounter?class=http://terminology.hl7.org/CodeSystem/v3-ActCode\|EMER&patient=Patient/123456  |
@@ -33,7 +33,13 @@ JP Encounter リソースで使用される拡張は次の通りである。
 
 ##### 必須検索パラメータ
 
-1. identifier 検索パラメータを使用して、診察番号等の識別子によるEncounterの検索をサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、診察番号等の識別子によるEncounterの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Encounter?identifier={system|}[token]
@@ -47,11 +53,6 @@ JP Encounter リソースで使用される拡張は次の通りである。
 
    指定された識別子に一致するEncounterリソースを含むBundleを検索する。
 
-
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. patient 検索パラメータを使用して、識別子によるEncounterの検索をサポートすることが望ましい（**SHOULD**）
 

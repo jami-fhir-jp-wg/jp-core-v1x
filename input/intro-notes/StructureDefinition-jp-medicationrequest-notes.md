@@ -73,7 +73,7 @@ JP Core MedicationRequest リソースは、以下の制約を満たさなけれ
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/MedicationRequest?identifier=http://myhospital.com/fhir/medication\|1234567890 |
+| SHOULD           | identifier    | token  | GET [base]/MedicationRequest?identifier=http://myhospital.com/fhir/medication\|1234567890 |
 | SHOULD            | patient      | reference | GET [base]/MedicationRequest?patient=123456   |
 | SHOULD           | patient,date | reference,date  | GET [base]/MedicationRequest?patient=123456&date=eq2013-01-14 |
 | SHOULD           | patient,authoredon | reference,date  | GET [base]/MedicationRequest?patient=123456&authoredon=eq2013-01-14 |
@@ -82,9 +82,13 @@ JP Core MedicationRequest リソースは、以下の制約を満たさなけれ
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationRequestの検索をサポートしなければならない（SHALL）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationRequestの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/MedicationRequest?identifier={system|}[token]
@@ -97,11 +101,6 @@ JP Core MedicationRequest リソースは、以下の制約を満たさなけれ
    ```
 
    指定された識別子に一致するMedicationRequestリソースを含むBundleを検索する。
-   
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. patient 検索パラメータを使用して、患者のリファレンス情報によるMedicationRequestの検索をサポートすることが望ましい（**SHOULD**）
 

@@ -15,15 +15,19 @@
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/PractitionerRole?identifier=http://myhospital.com/fhir/PractitionerRoleid\|1234 |
+| SHOULD           | identifier    | token  | GET [base]/PractitionerRole?identifier=http://myhospital.com/fhir/PractitionerRoleid\|1234 |
 | SHOULD            | specialty    | token  | GET [base]/PractitionerRole?specialty=http://nucc.org/provider-taxonomy\|208D0000X |
 | SHOULD            | practitioner    | token  | GET [base]/PractitionerRole?practitioner.identifier=http://myhospital.com/fhir/Practitionerid\|97860456 |
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、職種IDなどの識別子によるPractitionerRoleの検索をサポートしなければならない（**SHALL**）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、職種IDなどの識別子によるPractitionerRoleの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/PractitionerRole?identifier={system|}[token]
@@ -37,13 +41,8 @@
 
    指定された識別子に一致するPractitionerRoleリソースを含むBundleを検索する。
 
- 
 
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
-
-1. specialty 検索パラメータを使用して、医療者の特定の専門性によるPractitionerRoleの検索をサポートすることが望ましい（**SHOULD**）
+2. specialty 検索パラメータを使用して、医療者の特定の専門性によるPractitionerRoleの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/PractitionerRole?specialty={system|}[token]
@@ -59,7 +58,7 @@
 
    
 
-2. practitioner 検索パラメータを使用して、医療者の名前と識別子によるPractitionerRoleの検索をサポートすることが望ましい（**SHOULD**）
+3. practitioner 検索パラメータを使用して、医療者の名前と識別子によるPractitionerRoleの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/PractitionerRole?practitioner={Type/}[id]

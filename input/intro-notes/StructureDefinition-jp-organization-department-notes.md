@@ -86,7 +86,7 @@ Organization.typeには以下の2種類のコードを設定する：
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/Organization?identifier=12345|
+| SHOULD           | identifier    | token  | GET [base]/Organization?identifier=12345|
 | SHOULD           | name          | string | GET [base]/Organization?name=内科                            |
 | SHOULD           | type          | token  | GET [base]/Organization?type=dept |
 | SHOULD           | partof        | reference | GET [base]/Organization?partof=Organization/hospital-001 |

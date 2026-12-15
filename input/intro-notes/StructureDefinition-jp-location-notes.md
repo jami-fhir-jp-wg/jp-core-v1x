@@ -15,8 +15,8 @@
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | name | string | GET [base]/Location?name=３南 |
-| SHALL            | identifier | token | GET [base]/Location?identifier=http://myhospital.com/fhir/Locationid\|1234 |
+| SHOULD           | name | string | GET [base]/Location?name=３南 |
+| SHOULD           | identifier | token | GET [base]/Location?identifier=http://myhospital.com/fhir/Locationid\|1234 |
 | SHOULD           | address | string | GET [base]/Location?address=東京都文京区本郷７丁目３−１ |
 | SHOULD           | address-city | string | GET [base]/Location?address-city=文京区 |
 | SHOULD           | address-state | string | GET [base]/Location?address-state=東京都 |
@@ -24,9 +24,13 @@
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. name 検索パラメータを使用して、任意の名前パートによる文字列検索をサポートしなければならない（**SHALL**）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. name 検索パラメータを使用して、任意の名前パートによる文字列検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Location?name={string}
@@ -40,7 +44,7 @@
 
    名前が一致するLocationリソースを含むBundleを取得する。
 
-1. identifier 検索パラメータを使用して、ロケーションIDなどの識別子によるLocationの検索をサポートしなければならない（**SHALL**）
+1. identifier 検索パラメータを使用して、ロケーションIDなどの識別子によるLocationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Location?identifier={system|}[token]
@@ -53,11 +57,6 @@
    ```
 
    指定された識別子に一致するLocationリソースを含むBundleを取得する。
-
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. address 検索パラメータを使用して、住所テキストによる文字列検索をサポートすることが望ましい（**SHOULD**）
 

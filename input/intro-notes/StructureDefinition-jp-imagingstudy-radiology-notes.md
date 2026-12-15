@@ -47,7 +47,7 @@ BodySite等でDICOMでmappingされているSNOMED-CTをCodeSystemとして利�
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
 | SHALL | identifier | token | `GET [base]/ImagingStudy?identifier=urn:oid:2.16.124.999999.9999.1154777499.30246.19789.3503430045` |
-| SHALL | status | token | `GET [base]/ImagingStudy?status=available`	|
+| SHOULD | status | token | `GET [base]/ImagingStudy?status=available`	|
 | SHOULD | patient | reference | `GET [base]/ImagingStudy?patient=123` |
 | SHOULD | patient,modality | reference,token | `GET [base]/ImagingStudy?patient=123&modality=CT` |
 | SHOULD | patient,bodysite | reference,token | `GET [base]/ImagingStudy?patient=123&bodysite=T-15460` |
@@ -64,13 +64,20 @@ BodySite等でDICOMでmappingされているSNOMED-CTをCodeSystemとして利�
 ImagingStudyリソースでは検索の多様性が求められるため、多くは推奨検索パラメータとしているが、以下は必須のサポートとする。
 
 - identifier
-- status
 
 ##### 推奨検索パラメータ
 
 
 次の検索パラメータはサポートすることが推奨される。（**SHOULD**）
 
+1. 状態での検索：ImagingStudyの状態（status）を条件とした検索をサポートすることが望ましい
+```
+GET [base]/ImagingStudy?status={token}
+```
+例：
+```
+GET [base]/ImagingStudy?status=available
+```
 1. 患者中心での検索：対象患者（= Patientリソース）を条件とした検索をサポートすることが望ましい  
 ```
 GET [base]/ImagingStudy?patient={reference}

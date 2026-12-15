@@ -17,14 +17,19 @@ DiagnosticReportリソースは、次の要素を持たなければならない�
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL | identifier | token  |GET [base]/DiagnosticReport?identifier=http://myhospital.com/fhir/diagnosticreport-id-system\|1234567890 |
+| SHOULD | identifier | token  |GET [base]/DiagnosticReport?identifier=http://myhospital.com/fhir/diagnosticreport-id-system\|1234567890 |
 | SHOULD | patient,category | reference  | GET [base]/DiagnosticReport?patient=123&category=http://loinc.org\|LP29693-6 |
 | SHOULD | patient,category,based-on | reference,reference  | GET [base]/DiagnosticReport?patient=123&category=http://loinc.org\|LP29693-6&based-on=ServiceRequest/456 |
 | SHOULD | patient,category,date | reference,date  | GET [base]/Observation?patient=123&category=http://loinc.org\|LP29693-6&date=le2020-12-31 |
 
 ##### 必須検索パラメータ
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるDiagnosticReportの検索をサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+次の検索パラメータはサポートすることが推奨される。（**SHOULD**）
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるDiagnosticReportの検索をサポートすることが望ましい。（**SHOULD**）
 ```
 GET [base]/DiagnosticReport?identifier={system|}[token]
 ```
@@ -33,9 +38,6 @@ GET [base]/DiagnosticReport?identifier={system|}[token]
 GET [base]/DiagnosticReport?identifier=http://myhospital.com/fhir/diagnosticreport-id-system|1234567890
 ```
 指定された識別子に一致するDiagnosticReportリソースを含むBundleを検索する。
-
-##### 推奨検索パラメータ
-次の検索パラメータはサポートすることが推奨される。（**SHOULD**）
 
 1. 臨床での検索：subject = Patient（対象患者）、category(対象レポートカテゴリ)を指定した検索をサポートすることが望ましい。（**SHOULD**）  
 patient,categoryの各検索パラメータに一致するObservationリソースを含むBundleを取得することができる。

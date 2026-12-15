@@ -32,7 +32,7 @@ JP Patient リソースで使用される拡張は次の通りである。
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/Patient?identifier=urn:oid:1.2.392.100495.20.3.51.1+[医療機関コード10桁]\|123456 |
+| SHOULD           | identifier    | token  | GET [base]/Patient?identifier=urn:oid:1.2.392.100495.20.3.51.1+[医療機関コード10桁]\|123456 |
 | SHOULD            | name          | string | GET [base]/Patient?name=山田%20太郎                            |
 | SHOULD           | birthdate,name | date,string  | GET [base]/Patient?birthdate=eq2013-01-14&name=山田%20太郎  |
 | SHOULD           | birthdate,gender | date,token  | GET [base]/Patient?birthdate=eq2013-01-14&gender=male  |
@@ -43,9 +43,13 @@ JP Patient リソースで使用される拡張は次の通りである。
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、患者番号/カルテ番号などの識別子によるPatientの検索をサポートしなければならない（SHALL）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、患者番号/カルテ番号などの識別子によるPatientの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Patient?identifier={system|}[token]
@@ -57,11 +61,7 @@ JP Patient リソースで使用される拡張は次の通りである。
    指定された識別子に一致するPatientリソースを含むBundleを検索する。
 
 
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
-
-1. name 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する 
+2. name 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する 
    ```
    GET [base]/Patient?name={string}
    ```
@@ -74,7 +74,7 @@ JP Patient リソースで使用される拡張は次の通りである。
 
 
 
-2. birthdate, name 検索パラメータを使用して、Patientの検索をサポートすることが望ましい（**SHOULD**）。name検索パラメータは、HumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
+3. birthdate, name 検索パラメータを使用して、Patientの検索をサポートすることが望ましい（**SHOULD**）。name検索パラメータは、HumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
 
    ```
    GET [base]/Patient?birthdate=eq{date}&name={string}
@@ -87,7 +87,7 @@ JP Patient リソースで使用される拡張は次の通りである。
    ```
 
 
-3. birthdate, gender 検索パラメータを使用して、Patientの検索をサポートすることが望ましい（**SHOULD**）
+4. birthdate, gender 検索パラメータを使用して、Patientの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Patient?birthdate=eq{date}&gender={token}
@@ -99,7 +99,7 @@ JP Patient リソースで使用される拡張は次の通りである。
    GET [base]/Patient?birthdate=eq2000-10-10&gender=male
    ```
 
-4. birthdate, name, gender 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
+5. birthdate, name, gender 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
 
    ```
    GET [base]/Patient?birthdate=eq{date}&name={string}&gender={token}
@@ -111,7 +111,7 @@ JP Patient リソースで使用される拡張は次の通りである。
    GET [base]/Patient?birthdate=eq2000-10-10&name=山田%20太郎&gender=male
    ```
 
-5. name, phone 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
+6. name, phone 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する
 
    ```
    GET [base]/Patient?name={string}&phone={token}
@@ -123,7 +123,7 @@ JP Patient リソースで使用される拡張は次の通りである。
    GET [base]/Patient?name=山田%20太郎&phone=0123456789
    ```
 
-6. name, address-postalcode 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する、address-postalcodeはPatient.address.postalCode要素に対する検索パラメータであり日本の住所表記における郵便番号をキーにして検索することを想定している
+7. name, address-postalcode 検索パラメータを使用してPatientの検索をサポートすることが望ましい（**SHOULD**）、name検索パラメータはHumanNameの文字列フィールド（family、give、prefix、suffix、および/またはtextを含む）のいずれかに一致するPatientリソースを検索する、address-postalcodeはPatient.address.postalCode要素に対する検索パラメータであり日本の住所表記における郵便番号をキーにして検索することを想定している
 
    ```
    GET [base]/Patient?name={string}&address-postalcode={string}

@@ -18,14 +18,16 @@
 
 | コンフォーマンス    | パラメータ             | 型                  | 例                                                           |
 | ---------------- | -------------------- | ------------------- | ------------------------------------------------------------ |
-| SHALL            | identifier           | token               | GET [base]/FamilyMemberHistory?identifier=http://myhospital.com/fhir/gamilymemberhistory\|123 |
+| SHOULD           | identifier           | token               | GET [base]/FamilyMemberHistory?identifier=http://myhospital.com/fhir/gamilymemberhistory\|123 |
 | SHOULD           | patient              | reference           | GET [base]/FamilyMemberHistory?patient=Patient/123           |
 | MAY              | patient,relationship | reference,reference | GET [base]/FamilyMemberHistory?patient=Patient/123&relationship=FAMMEMB |
 | MAY              | patient,status       | reference,token      | GET [base]/FamilyMemberHistory?patient=Patient/123&status=completed     |
 
 ##### 必須検索パラメータ
 
-本プロファイルに準拠するためには、以下の検索パラメータをサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
 
 1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりFamilyMemberHistoryを検索
 
@@ -39,9 +41,7 @@
 
    指定された識別子に一致するFamilyMemberHistoryリソースを含むBundleを検索する。
 
-##### 推奨検索パラメータ
-
-1. 検索パラメータpatientを指定し、該当するすべてのFamilyMemberHistoryを検索
+2. 検索パラメータpatientを指定し、該当するすべてのFamilyMemberHistoryを検索
 
    ```
    GET [base]/FamilyMemberHistory?patient={reference}

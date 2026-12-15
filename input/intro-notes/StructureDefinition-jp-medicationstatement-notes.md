@@ -38,14 +38,18 @@ HL7 V2系では用語集を識別するコードシステム名(以下、「CS�
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/MedicationStatement?identifier=http://myhospital.com/fhir/medication\|1234567890 |
+| SHOULD           | identifier    | token  | GET [base]/MedicationStatement?identifier=http://myhospital.com/fhir/medication\|1234567890 |
 | SHOULD            | patient      | reference | GET [base]/MedicationStatement?patient=123456   |
 
 ##### 必須検索パラメータ
 
-次の検索パラメータは必須でサポートされなければならない。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationRequestの検索をサポートしなければならない（SHALL）
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるMedicationStatementの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/MedicationStatement?identifier={system|}[code]
@@ -58,11 +62,6 @@ HL7 V2系では用語集を識別するコードシステム名(以下、「CS�
    ```
 
    指定された識別子に一致するMedicationStatementリソースを含むBundleを検索する。
-
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. patient 検索パラメータを使用して、患者のリファレンス情報によるMedicationStatementの検索をサポートすることが望ましい（**SHOULD**）
 

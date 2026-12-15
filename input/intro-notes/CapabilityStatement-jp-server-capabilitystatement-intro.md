@@ -17,6 +17,9 @@ JP Core Clientは個別のユースケースや意味的な要請に応じてこ
 - JP Coreは以下の要件を満たすべきである(**SHOULD**)
   - 各インスタンス を、FHIR meta.profile 属性の一部としてサポートされる JP Core profileとして認識すること
 
+- 検索パラメータの期待度
+  - 対象プロファイルの全てでMustSupportが付与されている要素に対応する検索パラメータのみを必須（**SHALL**）とし、それ以外は推奨（**SHOULD**）以下としている。詳細は[Must SupportとCardinality(多重度)のルール](guide-mustSupportCardinality.html)を参照のこと。
+
 - セキュリティ  
   - See the General Security Considerations section for requirements and recommendations.
   - サーバーはunauthorizedなリクエストに対してはHTTP 401を返さなければならない。(**SHALL**)

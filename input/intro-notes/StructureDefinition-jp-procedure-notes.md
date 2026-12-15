@@ -17,31 +17,31 @@
 
 | コンフォーマンス    | パラメータ     | 型      | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token          | GET [base]/Procedure?identifier=http://myhospital.com/fhir/procedure\|123 |
+| SHOULD           | identifier    | token          | GET [base]/Procedure?identifier=http://myhospital.com/fhir/procedure\|123 |
 | SHOULD           | patient       | reference      | GET [base]/Procedure?patient=123 |
 | MAY              | patient,date  | reference,date | GET [base]/Procedure?patient=123&date=ge2021-08-24 |
 
 ##### 必須検索パラメータ
 
-本プロファイルに準拠するためには、以下の検索パラメータをサポートしなければならない（SHALL）
-
-1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりProcedureを検索
-
-   ```
-   GET [base]/Procedure?identifier={system|}[token]
-   ```
-   例：
-   ```
-   GET [base]/Procedure?identifier=http://myhospital.com/fhir/procedure|123
-   ```
-   
-   指定された識別子に一致するProcedureリソースを含むBundleを検索する。
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
 ##### 推奨検索パラメータ
 
 本プロファイルに準拠するためには、以下の検索パラメータをサポートすることが推奨される（**SHOULD**）
 
-1. 検索パラメータpatientとdateを指定し、該当するすべてのProcedureを検索
+1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりProcedureを検索
+
+      ```
+      GET [base]/Procedure?identifier={system|}[token]
+      ```
+      例：
+      ```
+      GET [base]/Procedure?identifier=http://myhospital.com/fhir/procedure|123
+      ```
+   
+      指定された識別子に一致するProcedureリソースを含むBundleを検索する。
+
+2. 検索パラメータpatientとdateを指定し、該当するすべてのProcedureを検索
 
       * dateに対する次の比較演算子のサポートを含む: gt,lt,ge,le
       * AND検索のオプションのサポートを含む (例えば.date=[date]&date=[date]]&...)

@@ -75,13 +75,19 @@ JP Coreでの医療機関コード（１０桁）のエリアに格納する値�
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token  | GET [base]/Organization?identifier=12345|
+| SHOULD           | identifier    | token  | GET [base]/Organization?identifier=12345|
 | SHOULD           | name          | string | GET [base]/Organization?name=Health                            |
 | SHOULD           | address | string  | GET [base]/Organization?address=Arbor
 
 ##### 必須検索パラメータ
 
-1. identifier 検索パラメータを使用して、識別子によるOrganizationの検索をサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、識別子によるOrganizationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Organization?identifier={system|}[token]
@@ -95,11 +101,7 @@ JP Coreでの医療機関コード（１０桁）のエリアに格納する値�
 
    指定された識別子に一致するOrganizationリソースを含むBundleを検索する。
    
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
-
-1. name 検索パラメータを使用して、言語コードによるOrganizationの検索をサポートすることが望ましい（**SHOULD**）
+2. name 検索パラメータを使用して、言語コードによるOrganizationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Organization?name={string}
@@ -111,7 +113,7 @@ JP Coreでの医療機関コード（１０桁）のエリアに格納する値�
    GET [base]/Organization?name=Health
    ```
 
-2. address 検索パラメータを使用して、addressによるOrganizationの検索をサポートすることが望ましい（**SHOULD**）
+3. address 検索パラメータを使用して、addressによるOrganizationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Organization?address={string}

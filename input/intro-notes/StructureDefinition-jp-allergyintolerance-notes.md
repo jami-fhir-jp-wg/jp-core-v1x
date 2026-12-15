@@ -16,7 +16,7 @@
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier    | token      | GET [base]/AllergyIntolerance?identifier=http://myhospital.com/fhir/allergyintolerance\|123 |
+| SHOULD           | identifier    | token      | GET [base]/AllergyIntolerance?identifier=http://myhospital.com/fhir/allergyintolerance\|123 |
 | SHOULD           | patient       | reference  | GET [base]/AllergyIntolerance?patient=Patient/123 |
 | MAY              | patient,date  | reference,date | GET [base]/AllergyIntolerance?patient=Patient/123&date=ge2021-08-24 |
 | MAY              | patient,clinical-status | reference,token | GET [base]/AllergyIntolerance?patient=Patient/123&clinical-status=active |
@@ -27,7 +27,11 @@
 
 ##### 必須検索パラメータ
 
-本プロファイルに準拠するためには、以下の検索パラメータをサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+本プロファイルに準拠するためには、以下の検索パラメータをサポートすることが推奨される（SHOULD）
 
 1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりAllergyIntoleranceを検索
 
@@ -41,11 +45,7 @@
 
    指定された識別子に一致するAllergyIntoleranceリソースを含むBundleを検索する。
 
-##### 推奨検索パラメータ
-
-本プロファイルに準拠するためには、以下の検索パラメータをサポートすることが推奨される（SHOULD）
-
-1. 検索パラメータpatientを指定し、該当するすべてのAllergyIntoleranceを検索
+2. 検索パラメータpatientを指定し、該当するすべてのAllergyIntoleranceを検索
 
    ```
    GET [base]/AllergyIntolerance?patient={reference}

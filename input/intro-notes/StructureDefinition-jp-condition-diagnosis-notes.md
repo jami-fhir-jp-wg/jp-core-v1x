@@ -52,7 +52,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
 
 | コンフォーマンス    | パラメータ                   | 型         | 例                                                                                 |
 | ---------------- | -------------------------- |  --------- | ---------------------------------------------------------------------------------- |
-| SHALL            | identifier                 | token      | GET [base]/Condition?identifier=http://myhospital.com/fhir/condition\|123 |
+| SHOULD           | identifier                 | token      | GET [base]/Condition?identifier=http://myhospital.com/fhir/condition\|123 |
 | SHOULD           | patient                    | reference  | GET [base]/Condition?patient=Patient/123                                        |
 | MAY              | patient,onset-date         | reference,date | GET [base]/Condition?patient=Patient/123&onset-date=ge2021-08-24             |
 | MAY              | patient,clinical-status     | reference,code | GET [base]/Condition?patient=Patient/123&clinical-status=active              |
@@ -61,7 +61,11 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
 
 ##### 必須検索パラメータ
 
-本プロファイルに準拠するためには、以下の検索パラメータをサポートしなければならない（SHALL）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+本プロファイルに準拠するためには、以下の検索パラメータをサポートすることが推奨される（SHOULD）
 
 1. 検索パラメータidentifierを指定し、レコードIDなどの識別子によりConditionを検索
 
@@ -75,11 +79,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
    
    指定された識別子に一致するConditionリソースを含むBundleを検索する。
 
-##### 推奨検索パラメータ
-
-本プロファイルに準拠するためには、以下の検索パラメータをサポートすることが推奨される（SHOULD）
-
-1. 検索パラメータpatientを指定し、該当するすべてのConditionを検索
+2. 検索パラメータpatientを指定し、該当するすべてのConditionを検索
 
    ```
    GET [base]/Condition?patient={reference}

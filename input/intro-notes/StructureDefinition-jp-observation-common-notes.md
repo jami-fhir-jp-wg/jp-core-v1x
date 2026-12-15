@@ -92,7 +92,7 @@ category.system = ["http://jpfhir.jp/fhir/core/CodeSystem/JP_ObservationVitalSig
 
 | コンフォーマンス | パラメータ | 型 | 例 |
 | --- | --- | --- | --- |
-| SHALL | identifier | token  | GET [base]/Observation?identifier=http://myhospital.com/fhir/observation-id-system\|1234567890 |
+| SHOULD | identifier | token  | GET [base]/Observation?identifier=http://myhospital.com/fhir/observation-id-system\|1234567890 |
 | MAY | patient,category,code,value-quantity | reference,token,token,quantity  | GET [base]/Observation?patient=123&category=vital-signs&code=http://loinc.org\|8867-4&value-quantity=gt40 |
 | MAY | patient,category,code,value-quantity,date | reference,token,token,quantity,date  | GET [base]/Observation?patient=123&category=vital-signs&code=http://loinc.org\|8867-4&value-quantity=gt40&date=le2020-12-31 |
 | MAY | patient,category,code,value-quantity,encounter | reference,token,token,quantity,reference  | GET [base]/Observation?patient=123&category=vital-signs&code=http://loinc.org\|8867-4&value-quantity=gt40&encounter=456 |
@@ -102,10 +102,13 @@ category.system = ["http://jpfhir.jp/fhir/core/CodeSystem/JP_ObservationVitalSig
 
 ##### 必須検索パラメータ
 
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
 
-次の検索パラメータは必須でサポートされなければならない。
+##### 推奨検索パラメータ
 
-1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるObservationの検索をサポートしなければならない（**SHALL**）
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、オーダIDなどの識別子によるObservationの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Observation?identifier={token}
@@ -118,11 +121,6 @@ category.system = ["http://jpfhir.jp/fhir/core/CodeSystem/JP_ObservationVitalSig
    ```
 
    指定された識別子に一致するObservationリソースを含むBundleを検索する。
-
-
-##### 推奨検索パラメータ
-
-このプロファイルでは検索の多様性が求められるため、推奨（**SHOULD**）とする検索項目は定義していない。
 
 ##### オプション検索パラメータ
 

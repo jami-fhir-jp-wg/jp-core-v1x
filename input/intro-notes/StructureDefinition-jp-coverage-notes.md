@@ -60,7 +60,7 @@ JP Core Coverage プロファイルで使用される拡張は次の通りであ
 
 | コンフォーマンス | パラメータ    | 型     | 例                                                           |
 | ---------------- | ------------- | ------ | ------------------------------------------------------------ |
-| SHALL            | identifier | token  | GET [base]/Coverage?identifier=***
+| SHOULD           | identifier | token  | GET [base]/Coverage?identifier=***
 | SHOULD           | beneficiary   | reference  | GET [base]/Coverage?beneficiary=*** |
 | SHOULD           | class-type    | token | GET [base]/Coverage?class-type=*** |
 | SHOULD           | class-value | string  | GET [base]/Coverage?class-value=*** |
@@ -74,7 +74,13 @@ JP Core Coverage プロファイルで使用される拡張は次の通りであ
 
 ##### 必須検索パラメータ
 
-1. identifier 検索パラメータを使用して、識別子によるCoverageの検索をサポートしなければならない（**SHALL**）
+本プロファイルで必須（**SHALL**）として定義された検索パラメータはない。
+
+##### 推奨検索パラメータ
+
+次の検索パラメータをサポートすることが望ましい。
+
+1. identifier 検索パラメータを使用して、識別子によるCoverageの検索をサポートすることが望ましい（**SHOULD**）
 
    ```
    GET [base]/Coverage?identifier={system|}[token]
@@ -87,10 +93,6 @@ JP Core Coverage プロファイルで使用される拡張は次の通りであ
    ```
 
    指定された識別子に一致するCoverageリソースを含むBundleを検索する。
-
-##### 推奨検索パラメータ
-
-次の検索パラメータをサポートすることが望ましい。
 
 1. beneficiary 検索パラメータを使用して、識別子によるCoverageの検索をサポートすることが望ましい（**SHOULD**）
 

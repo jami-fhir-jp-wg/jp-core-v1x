@@ -15,6 +15,10 @@ Usage: #definition
 * format[+] = #xml
 * rest.mode = #client
 
+// 検索パラメータの期待度(capabilitystatement-expectation)について (#935)
+// SHALL は、supportedProfile に列挙した全てのプロファイルで対応する要素に MustSupport が付与されている場合に限り設定する。
+// それ以外は SHOULD 以下とし、SHALL への引き上げは MustSupport の付与とあわせて派生実装ガイドに委ねる。
+
 // Patient
 * insert SetSearchParameterResource(Patient, JP_Patient)
 * rest.resource[=].operation[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
@@ -28,7 +32,7 @@ Usage: #definition
 * insert PutCombination2(SHOULD, name, phone)
 * insert PutCombination2(SHOULD, name, address-postalcode)
 * insert PutCombination6(MAY, family, given, birthdate, gender, phone, address-postalcode)
-* insert PutDefinedSearchParam(SHALL, identifier, Patient-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, Patient-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, name, Patient-name, string)
 * insert PutDefinedSearchParam(MAY, family, individual-family, string)
 * insert PutDefinedSearchParam(MAY, given, individual-given, string)
@@ -40,7 +44,7 @@ Usage: #definition
 
 // Coverage
 * insert SetSearchParameterResource(Coverage, JP_Coverage)
-* insert PutDefinedSearchParam(SHALL, beneficiary, Coverage-beneficiary, reference)
+* insert PutDefinedSearchParam(SHOULD, beneficiary, Coverage-beneficiary, reference)
 * insert PutDefinedSearchParam(SHOULD, class-type, Coverage-class-type, token)
 * insert PutDefinedSearchParam(SHOULD, class-value, Coverage-class-value, string)
 * insert PutDefinedSearchParam(SHOULD, dependent, Coverage-dependent, string)
@@ -66,7 +70,7 @@ Usage: #definition
 * insert PutCombination2(SHOULD, class, patient)
 * insert PutCombination2(SHOULD, patient, type)
 * insert PutCombination2(SHOULD, patient, status)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, class, Encounter-class, token)
 * insert PutDefinedSearchParam(MAY, date, clinical-date, date)
@@ -75,8 +79,8 @@ Usage: #definition
 
 // Location
 * insert SetSearchParameterResource(Location, JP_Location)
-* insert PutDefinedSearchParam(SHALL, identifier, Location-identifier, token)
-* insert PutDefinedSearchParam(SHALL, name, Location-name, string)
+* insert PutDefinedSearchParam(SHOULD, identifier, Location-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, name, Location-name, string)
 * insert PutDefinedSearchParam(SHOULD, address, Location-address, string)
 * insert PutDefinedSearchParam(SHOULD, address-city, Location-address-city, string)
 * insert PutDefinedSearchParam(SHOULD, address-state, Location-address-state, string)
@@ -84,7 +88,7 @@ Usage: #definition
 
 // Organization
 * insert SetSearchParameterResource(Organization, JP_Organization)
-* insert PutDefinedSearchParam(SHALL, identifier, Organization-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, Organization-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, name, Organization-name, string)
 * insert PutDefinedSearchParam(SHOULD, address, Organization-address, string)
 * insert PutSearchParam(MAY, jp-insurance-organizationcategory, http://jpfhir.jp/fhir/core/SearchParameter/JP_Organization_InsuranceOrganizationCategory_SP, token)
@@ -93,18 +97,18 @@ Usage: #definition
 
 // Practitioner
 * insert SetSearchParameterResource(Practitioner, JP_Practitioner)
-* insert PutDefinedSearchParam(SHALL, identifier, Practitioner-identifier, token)
-* insert PutDefinedSearchParam(SHALL, name, Practitioner-name, string)
+* insert PutDefinedSearchParam(SHOULD, identifier, Practitioner-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, name, Practitioner-name, string)
 
 // PractitionerRole
 * insert SetSearchParameterResource(PractitionerRole, JP_PractitionerRole)
-* insert PutDefinedSearchParam(SHALL, identifier, PractitionerRole-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, PractitionerRole-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, specialty, PractitionerRole-specialty, token)
 * insert PutDefinedSearchParam(SHOULD, practitioner, PractitionerRole-practitioner, reference)
 
 // Medication
 * insert SetSearchParameterResource(Medication, JP_Medication)
-* insert PutDefinedSearchParam(SHALL, identifier, Medication-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, Medication-identifier, token)
 
 // MedicationRequest
 * insert SetSearchParameterResourceTwo(MedicationRequest, JP_MedicationRequest, JP_MedicationRequest_Injection)
@@ -112,7 +116,7 @@ Usage: #definition
 * insert PutCombination2(SHOULD, patient, authoredon)
 * insert PutCombination2(SHOULD, patient, jp-medication-start)
 * insert PutCombination5(MAY, date, authoredon, category, code, requester)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, authoredon, MedicationRequest-authoredon, date)
 * insert PutDefinedSearchParam(MAY, date, medications-date, date)
@@ -125,7 +129,7 @@ Usage: #definition
 * insert SetSearchParameterResourceTwo(MedicationDispense, JP_MedicationDispense, JP_MedicationDispense_Injection)
 * insert PutCombination2(SHOULD, patient, whenhandedover)
 * insert PutCombination5(MAY, whenhandedover, whenprepared, context, code, performer)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, whenhandedover, MedicationDispense-whenhandedover, date)
 * insert PutDefinedSearchParam(MAY, whenprepared, MedicationDispense-whenprepared, date)
@@ -137,7 +141,7 @@ Usage: #definition
 * insert SetSearchParameterResourceTwo(MedicationAdministration, JP_MedicationAdministration, JP_MedicationAdministration_Injection)
 * insert PutCombination2(SHOULD, patient, effective-time)
 * insert PutCombination4(MAY, effective-time, code, performer, request)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, effective-time, MedicationAdministration-effective-time, date)
 * insert PutDefinedSearchParam(MAY, code, clinical-code, token)
@@ -146,14 +150,14 @@ Usage: #definition
 
 // MedicationStatement
 * insert SetSearchParameterResourceTwo(MedicationStatement, JP_MedicationStatement, JP_MedicationStatement_Injection)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 
 // Immunization
 * insert SetSearchParameterResource(Immunization, JP_Immunization)
 * insert PutCombination2(SHOULD, patient, date)
 * insert PutCombination2(MAY, date, lot-number)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, date, clinical-date, date)
 * insert PutDefinedSearchParam(MAY, lot-number, Immunization-lot-number, string)
@@ -194,7 +198,7 @@ Usage: #definition
 * insert PutCombination5(MAY, patient, category, code, value-quantity, date)
 * insert PutCombination5(MAY, patient, category, code, value-quantity, encounter)
 * insert SetSearchParameterInteraction
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(MAY, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, category, Observation-category, token)
 * insert PutDefinedSearchParam(MAY, code, clinical-code, token)
@@ -208,14 +212,14 @@ Usage: #definition
 
 // Specimen
 * insert SetSearchParameterResource(Specimen, JP_Specimen_Common)
-* insert PutDefinedSearchParam(SHALL, identifier, Specimen-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, Specimen-identifier, token)
 
 // Media
 * insert SetSearchParameterResource(Media, JP_Media_Endoscopy)
 * insert PutCombination2(MAY, patient, modality)
 * insert PutCombination2(MAY, patient, created)
 * insert PutCombination3(MAY, patient, modality, created)
-* insert PutDefinedSearchParam(SHALL, identifier, Media-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, Media-identifier, token)
 * insert PutDefinedSearchParam(MAY, patient, Media-patient, reference)
 * insert PutDefinedSearchParam(MAY, modality, Media-modality, token)
 * insert PutDefinedSearchParam(MAY, created, Media-created, date)
@@ -231,8 +235,9 @@ Usage: #definition
 * insert PutCombination3(SHOULD, patient, started, modality)
 * insert PutCombination4(SHOULD, patient, started, modality, bodysite)
 * insert SetSearchParameterInteraction
+// JP_ImagingStudy_Radiology と JP_ImagingStudy_Endoscopy の双方で identifier に MustSupport が付与されているため SHALL とする
 * insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
-* insert PutDefinedSearchParam(SHALL, status, ImagingStudy-status, token)
+* insert PutDefinedSearchParam(SHOULD, status, ImagingStudy-status, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(SHOULD, encounter, ImagingStudy-encounter, reference)
 * insert PutDefinedSearchParam(MAY, modality, ImagingStudy-modality, token)
@@ -250,7 +255,7 @@ Usage: #definition
 * insert PutCombination3(SHOULD, patient, category, based-on)
 * insert PutCombination3(SHOULD, patient, category, date)
 * insert SetSearchParameterInteraction
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, category, DiagnosticReport-category, token)
 * insert PutDefinedSearchParam(SHOULD, code, clinical-code, token)
 * insert PutDefinedSearchParam(SHOULD, date, clinical-date, date)
@@ -274,7 +279,7 @@ Usage: #definition
 * insert PutCombination2(MAY, patient, type)
 * insert PutCombination2(MAY, patient, category)
 * insert PutCombination2(MAY, patient, criticality)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, clinical-status, AllergyIntolerance-clinical-status, token)
 * insert PutDefinedSearchParam(MAY, date, clinical-date, date)
@@ -289,7 +294,7 @@ Usage: #definition
 * insert PutCombination2(MAY, patient, clinical-status)
 * insert PutCombination2(MAY, patient, verification-status)
 * insert PutCombination2(MAY, patient, category)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, clinical-status, Condition-clinical-status, token)
 * insert PutDefinedSearchParam(MAY, onset-date, Condition-onset-date, date)
@@ -299,7 +304,7 @@ Usage: #definition
 // Procedure
 * insert SetSearchParameterResource(Procedure, JP_Procedure)
 * insert PutCombination2(MAY, patient, date)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, date, clinical-date, date)
 
@@ -307,17 +312,17 @@ Usage: #definition
 * insert SetSearchParameterResource(FamilyMemberHistory, JP_FamilyMemberHistory)
 * insert PutCombination2(MAY, patient, relationship)
 * insert PutCombination2(MAY, patient, status)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
 * insert PutDefinedSearchParam(MAY, status, FamilyMemberHistory-status, token)
 * insert PutDefinedSearchParam(MAY, relationship, FamilyMemberHistory-relationship, token)
 
 // ServiceRequest
 * insert SetSearchParameterResource(ServiceRequest, JP_ServiceRequest_Common)
-* insert PutDefinedSearchParam(SHALL, identifier, clinical-identifier, token)
-* insert PutDefinedSearchParam(SHALL, intent, ServiceRequest-intent, token)
-* insert PutDefinedSearchParam(SHALL, subject, ServiceRequest-subject, reference)
-* insert PutDefinedSearchParam(SHALL, status, ServiceRequest-status, token)
+* insert PutDefinedSearchParam(SHOULD, identifier, clinical-identifier, token)
+* insert PutDefinedSearchParam(SHOULD, intent, ServiceRequest-intent, token)
+* insert PutDefinedSearchParam(SHOULD, subject, ServiceRequest-subject, reference)
+* insert PutDefinedSearchParam(SHOULD, status, ServiceRequest-status, token)
 * insert PutDefinedSearchParam(SHOULD, performer, ServiceRequest-performer, reference)
 * insert PutDefinedSearchParam(SHOULD, occurrence, ServiceRequest-occurrence, date)
 * insert PutDefinedSearchParam(SHOULD, patient, clinical-patient, reference)
