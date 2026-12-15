@@ -64,6 +64,8 @@ bash _genonce.sh        # Linux/Mac
 _genonce.bat           # Windows
 
 # Continuous build (watches for changes)
+# Uses the IG Publisher Rapido watch mode (-rapido -watch), so a recent IG Publisher is required
+# (plain -watch is rejected or ignored). Update it with _updatePublisher.sh / _updatePublisher.bat.
 bash _gencontinuous.sh  # Linux/Mac
 _gencontinuous.bat     # Windows
 ```
