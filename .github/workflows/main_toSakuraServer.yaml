@@ -7,7 +7,7 @@ on:
     paths:
       - 'sushi-config.yaml'
       - 'input/**'
-      - '.github/workflows/main.yaml'
+      - '.github/workflows/main_toSakuraServer.yaml'
   pull_request:
     branches:
       - 'v1.1.2-CLINS-toSakuraServer'
