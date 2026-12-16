@@ -1,9 +1,9 @@
-name: JPCore FHIR Task
+name: JPCore FHIR Task push to Sakura Server
 
 on:
   push:
     branches: 
-      - 'v1.1.2-URL'
+      - 'v1.1.2-URL-toSakuraServer'
     paths:
       - 'sushi-config.yaml'
       - 'input/**'
@@ -20,7 +20,7 @@ jobs:
     strategy:
       matrix:
         ruby-version: ['3.0']
-    environment: SSH_PORT_JPFHIR  # JAMI WG アップロードサイトに関するアクセス情報の環境名
+    environment: SSH_PORT_SAKURA_JPFHIR  # JAMI WG アップロードサイトに関するアクセス情報の環境名
     steps:
     - uses: actions/checkout@v2
 
@@ -135,7 +135,7 @@ jobs:
       run: | 
         echo "$SSH_PRIVATE_KEY" > key && chmod 600 key
       env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY_TO_JPFHIR }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY_TO_SAKURA_JPFHIR }}
           
     - name: STEP2 = prepare gtz files for upload to remote site
       run: | 
