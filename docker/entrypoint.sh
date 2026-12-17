@@ -15,6 +15,10 @@ find /root/.fhir/packages -type d -name "#*" -exec rm -rf {} + 2>/dev/null || tr
 # Docker Desktop の bind mount は I/O が遅いため、ビルドはボリューム上で行う。
 # ビルド生成物 (input-cache 等) は同期対象から除外し、ボリューム内に残して次回のビルドで再利用する。
 echo "Syncing source to work volume..."
+if ! command -v rsync > /dev/null; then
+    echo "rsync is not installed. The Docker image is outdated. Please run 'docker compose build'."
+    exit 1
+fi
 if ! rsync -rlt --delete --omit-dir-times --no-perms --no-owner --no-group \
     --exclude='/.git' \
     --exclude='/output/' \
@@ -23,7 +27,7 @@ if ! rsync -rlt --delete --omit-dir-times --no-perms --no-owner --no-group \
     --exclude='/fsh-generated/' \
     --exclude='/node_modules/' \
     /source/ /repository/; then
-    echo "Failed to sync source. Please check that the repository is mounted at /source."
+    echo "Failed to sync source. Please check the rsync error above."
     exit 1
 fi
 

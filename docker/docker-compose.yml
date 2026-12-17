@@ -3,6 +3,10 @@
 # ビルド結果はリポジトリ直下の output フォルダに出力される。
 services:
   ig_compiler:
+    # docker compose up は同名のイメージがあると再ビルドしない。
+    # Dockerfile を変更したらタグを上げ、古いイメージが使われ続けないようにする。
+    image: jp-core-ig-compiler:v2
+    pull_policy: never  # レジストリには公開していない (未作成ならローカルでビルドされる)
     build:
       context: .
       dockerfile: Dockerfile
