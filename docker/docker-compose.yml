@@ -14,6 +14,10 @@ services:
         JPPACKAGECOREtgz: fhir_dotFHIR_packages.tgz
         JPTerminologyCOREdir: jpfhir-terminology#1.4.0
         JPTerminologyCOREPtgz: jpfhir-terminology.r4-1.4.0.tgz
+    environment:
+      # develop の CI (.github/workflows/develop.yaml) と同じバージョンに固定する。
+      # 3.0.5 以降は custom-template が信頼されていないテンプレートとして拒否され、ビルドが停止する。
+      IG_PUBLISHER_VERSION: 2.0.25
     volumes:
       # リポジトリ (読み取り専用)。entrypoint.sh が作業用ボリュームへ同期してからビルドする
       - ../:/source:ro
