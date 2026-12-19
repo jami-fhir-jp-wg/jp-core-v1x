@@ -95,8 +95,8 @@ jobs:
     - name: Prepare for using all dependent packages including Jp modified version of hl7.fhir.r4.core Package 
       env:
         JPPACKAGECOREtgz: fhir_dotFHIR_packages.tgz
-        JPTerminologyCOREdir: jpfhir-terminology.r4#1.4.0
-        JPTerminologyCOREPtgz: jpfhir-terminology.r4-1.4.0.tgz
+        JPTerminologyCOREdir: jpfhir-terminology.r4#2.0.0
+        JPTerminologyCOREPtgz: jpfhir-terminology.r4-2.0.0-test.tgz
       run: |
         mkdir -p /home/runner/.fhir
         mv $JPPACKAGECOREtgz /home/runner/.fhir/
