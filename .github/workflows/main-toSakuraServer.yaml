@@ -2,15 +2,15 @@ name: JPCore FHIR main  Task
 on:
   push:
     branches: 
-      - 'main'
+      - 'main-toSakuraServer'
       - 'hotfix/**'
     paths:
       - 'sushi-config.yaml'
       - 'input/**'
-      - '.github/workflows/main.yaml'
+      - '.github/workflows/main-toSakuraServer.yaml'
   pull_request:
     branches:
-      - 'main'
+      - 'main-toSakuraServer'
 env:
   release_version : 1.2.0
 jobs:
