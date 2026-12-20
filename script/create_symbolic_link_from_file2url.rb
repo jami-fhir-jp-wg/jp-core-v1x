@@ -21,6 +21,7 @@ def fillUrl(prefix, sb, extension = false)
                 pathfilebase = File.basename(URI.parse(fl).path,".json")
                 if File.basename(URI.parse(url).path) != "" then
                   urlfilebase = prefix + "-" + File.basename(URI.parse(url).path)
+                  #---(20261220）ここからsb << "ln -s " + pathfilebase + ".json.html " + urlfilebase + ".json.html" + "\n" を対象が存在する場合だけとした。
                   if File.exist?(pathfilebase + ".profile.json.html")
                     # A: 存在する場合の処理
                     sb << "ln -s " + pathfilebase + ".profile.json.html " + urlfilebase + ".json.html" + "\n" #--- .profileを追加 20261220 ---
@@ -31,6 +32,7 @@ def fillUrl(prefix, sb, extension = false)
                       sb << "ln -s " + pathfilebase + ".json.html " + urlfilebase + ".json.html" + "\n" #--- .profileを追加 20261220 ---
                     end    
                   end
+                  #---(20261220） ここまで
                   sb << "ln -s " + pathfilebase + ".html " + urlfilebase + ".html" + "\n"
                   sb << "ln -s " + pathfilebase + ".json " + urlfilebase + ".json" + "\n"
                 end
