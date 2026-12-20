@@ -166,7 +166,6 @@ jobs:
         rm output/expansions.json
         rm output/expansions.xml
 
-        
     - name: STEP2.1 = ファイルの存在・リンク先を確認
       run: | 
         ls -l ./output/StructureDefinition-*.json.html
