@@ -17,10 +17,10 @@
 [JP_AllergyIntolerance]: StructureDefinition-jp-allergyintolerance.html
 [JP_Binary]: StructureDefinition-jp-binary.html
 [JP_CarePlan]: StructureDefinition-jp-careplan.html
-[JP_Composition_ClinicalNote_Common]: StructureDefinition-jp-composition-clinicalnote-common.html
-[JP_Composition_ClinicalNote_FADR]: StructureDefinition-jp-composition-clinicalnote-fadr.html
-[JP_Composition_ClinicalNote_Other]: StructureDefinition-jp-composition-clinicalnote-other.html
-[JP_Composition_ClinicalNote_SOAP]: StructureDefinition-jp-composition-clinicalnote-soap.html
+[JP_Composition_ProgressNote_Common]: StructureDefinition-jp-composition-progressnote-common.html
+[JP_Composition_ProgressNote_FDAR]: StructureDefinition-jp-composition-progressnote-fdar.html
+[JP_Composition_ProgressNote_Others]: StructureDefinition-jp-composition-progressnote-others.html
+[JP_Composition_ProgressNote_SOAP]: StructureDefinition-jp-composition-progressnote-soap.html
 [JP_Condition_Diagnosis]: StructureDefinition-jp-condition-diagnosis.html
 [JP_Condition]: StructureDefinition-jp-condition.html
 [JP_Consent]: StructureDefinition-jp-consent.html
@@ -92,6 +92,7 @@
 
 <!-- StructureDefinition: Extension -->
 [JP_Common_Department]: StructureDefinition-jp-common-department.html
+[JP_Common_InOut]: StructureDefinition-jp-common-inout.html
 [JP_Composition_DataEnterDateTime]: StructureDefinition-jp-composition-dataenterdatetime.html
 [JP_Composition_EventDateTime]: StructureDefinition-jp-composition-eventdatetime.html
 [JP_Composition_GroupNo]: StructureDefinition-jp-composition-groupno.html
@@ -154,6 +155,7 @@
 [JP_Patient_KanaSort_SP]: SearchParameter-jp-patient-kanasort-sp.html
 
 <!-- CodeSystem -->
+[JP_Composition_EventType_CS]: ValueSet-jp-composition-eventtype-cs.html
 [JP_ConditionDiseaseOutcomeHL70241_CS]: CodeSystem-jp-condition-disease-outcome-hl70241-cs.html
 [JP_ConditionDiseaseOutcomeReceipt_CS]: CodeSystem-jp-condition-disease-outcome-receipt-cs.html
 [JP_DentalBodySite_CS]: CodeSystem-jp-dental-bodysite-cs.html
@@ -173,7 +175,10 @@
 [JP_Undefined_CS]: CodeSystem-jp-undefined-cs.html
 
 <!-- ValueSet -->
-[JP_Composition_Type_ClinicalNote_SOAP_VS]: ValueSet-jp-composition-type-clinicalnote-soap-vs.html
+[JP_Composition_EventType_VS]: ValueSet-jp-composition-eventtype-vs.html
+[JP_Composition_Section_ProgressNote_FDAR_VS]: ValueSet-jp-composition-section-ProgressNote-fdar-vs.html
+[JP_Composition_Type_ProgressNote_FDAR_VS]: ValueSet-jp-composition-type-ProgressNote-fdar-vs.html
+[JP_Composition_Type_ProgressNote_SOAP_VS]: ValueSet-jp-composition-type-ProgressNote-soap-vs.html
 [JP_Condition_BodySite_VS]: ValueSet-jp-condition-bodysite-vs.html
 [JP_ConditionDiseaseOutcomeReceipt_VS]: ValueSet-jp-condition-disease-outcome-receipt-vs.html
 [JP_DentalBodySite_VS]: ValueSet-jp-dental-bodysite-vs.html
@@ -201,7 +206,8 @@
 
 <!-- Example -->
 [jp-allergyintolerance-example-1]: AllergyIntolerance-jp-allergyintolerance-example-1.html
-[jp-composition-progressnote-example-1]: Composition-jp-composition-progressnote-example-1.html
+[jp-composition-progressnote-fdar-example-1]: Composition-jp-composition-progressnote-fdar-example-1.html
+[jp-composition-progressnote-soap-example-1]: Composition-jp-composition-progressnote-soap-example-1.html
 [jp-condition-diagnosis-example-1]: Condition-jp-condition-diagnosis-example-1.html
 [jp-condition-example-1]: Condition-jp-condition-example-1.html
 [jp-coverage-example-1]: Coverage-jp-coverage-example-1.html

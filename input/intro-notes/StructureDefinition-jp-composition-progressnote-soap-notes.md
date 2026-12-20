@@ -16,10 +16,11 @@
 |拡張|説明|定義|値型|
 |:----|:----|:----|:----|
 |記事グループNo|記事グループの連番<br/>《section配下》|[JP_Composition_GroupNo]|integer|
-|イベント日時|記録/記事が書かれた対象の日時<br/>《リソース直下ないしsection配下》|[JP_Composition_EventDateTime]|dateTime|
+|イベント日時|記事が書かれた対象の日時<br/>《section配下》|[JP_Composition_EventDateTime]|dateTime|
 |記事入力日時|記事ごとの入力日時<br/>《section配下》|[JP_Composition_DataEnterDateTime]|dateTime|
 |サムネイル画像|添付ファイルや添付画像などのサムネイル画像<br/>《section配下》|[JP_Composition_ThumbnailImage]|Attachment|
 |診療科|記事が書かれた診療科<br/>《リソース直下》|[JP_Common_Department]|CodeableConcept|
+|入外区分|記事の対象となった診療行為の入外区分<br/>《リソース直下》|[JP_Common_InOut]|CodeableConcept|
 |版数|記事のバージョン<br/>《リソース直下》|[composition-clinicaldocument-versionNumber]|string|
 
 ### 使用するセクション
@@ -38,22 +39,24 @@
 
 本プロファイルで追加された制約は以下の通りである。
 
-- type : ValueSet「[JP_Composition_ClinicalNote_SOAP_Type_VS]」 の使用を推奨する。経過記録の場合、LOINCコード「11506-3」(Progress note)となる。
+- type : ValueSet「[JP_Composition_Type_ProgressNote_SOAP_VS]」 の使用を推奨する。経過記録の場合、LOINCコード「11506-3」(Progress note)となる。
 - section : 上記「使用するセクション」で定義されたセクションに限定する
 
-また、親プロファイル「[JP_Composition_ClinicalNote_Common]」の以下の制約を引き継ぐ。
+また、親プロファイル「[JP_Composition_ProgressNote_Common]」の以下の制約を引き継ぐ。
 - subject : 本プロファイルでは必須とする
 
 ### 項目の追加
 
 本プロファイルで追加された項目は特にない。
 
-また、親プロファイル「[JP_Composition_ClinicalNote_Common]」で追加された以下の項目を使用する。
+また、親プロファイル「[JP_Composition_ProgressNote_Common]」で追加された以下の項目を使用する。
 
 * 版数（拡張「[composition-clinicaldocument-versionNumber]」を使用）：記録の版数
 * 診療科（拡張「[JP_Common_Department]」を使用）：記録が書かれた診療科
+* 入外区分（拡張「[JP_Common_InOut]」を使用）：記録の対象となった診療行為の入外区分
 * 記録種別（type要素、category要素を使用）：記録の種別
-* イベント日時（拡張「[JP_Composition_EventDateTime]」を使用）：記録/記事が書かれた対象の日時。対象日時は通常date要素と同じになるが、事後入力によりdate要素と異なる場合に使用する。
+* 診察日時（event.period要素を使用）：記録の対象となった診療行為が行われた日時。通常date要素と同じになるが、事後入力によりdate要素と異なる場合に使用する。
+* イベント日時（拡張「[JP_Composition_EventDateTime]」を使用）：記事が書かれた対象の日時。通常date要素と同じになるが、事後入力や複数の時刻に対する記事入力によりdate要素と異なる場合に使用する。
 * 対象患者（subject要素を使用）：記録の対象となった患者
 * 最終更新日時（date要素を使用）：記録全体を更新した最終日時
 * 入力者（author要素を使用）：記録全体を入力した医療従事者
@@ -72,17 +75,17 @@
 
 #### サンプル
 
-* [**経過記録**][jp-composition-progressnote-example-1]
+* [**経過記録**][jp-composition-progressnote-soap-example-1]
 
 ## 注意事項
 ### Compositionリソースの全体構造
 本プロファイルにおけるCompositionリソースの全体構造を下図に示す。
 
 <!-- ![](composition_progressnote_structure.svg) -->
-<img src="composition_progressnote_structure.svg" style="display: block; width: 50%; height: auto; margin: 0; float:none;" alt="Compositionリソースの全体構造"/>
+<img src="composition_progressnote_soap_structure.svg" style="display: block; width: 50%; height: auto; margin: 0; float:none;" alt="SOAP形式Compositionリソースの全体構造"/>
 
 ### 記録の種別について
-記録の種別はtype要素を使用してCodeableConcept型で記述する。使用するコードは、ValueSet「[JP_Composition_Type_ClinicalNote_SOAP_VS]」を推奨するが、このValueSetにない場合には、それ以外のLOINCコードやローカルコードを使用してもよい。
+記録の種別はtype要素を使用してCodeableConcept型で記述する。使用するコードは、ValueSet「[JP_Composition_Type_ProgressNote_SOAP_VS]」を推奨するが、このValueSetにない場合には、それ以外のLOINCコードやローカルコードを使用してもよい。
 
 category要素には、type要素と同じ値を指定することを推奨するが、多重度が「0..*」であるため、検索時に有用と思われるそれ以外の分類コードを追加指定してもよい。
 
@@ -113,7 +116,7 @@ category要素には、type要素と同じ値を指定することを推奨す�
 ```
 
 ### 記事テキストの記述方法について
-本プロファイルでは、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通り、記事テキストをトップレベルのセクションのtext.div要素でXHTML形式で記述し、サブセクションは使用しない。同一種別の記事テキストが複数記述したい場合は、同一コードのセクションを複数繰り返すことができる。
+本プロファイルでは、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通り、記事テキストをトップレベルのセクションのtext.div要素でXHTML形式で記述し、サブセクションは使用しない。同一種別の記事テキストが複数記述したい場合は、同一コードのセクションを複数繰り返すことができる。
 
 O欄に複数の記事を記載した場合のインスタンス例を示す。
 ```json
@@ -159,31 +162,31 @@ O欄に複数の記事を記載した場合のインスタンス例を示す。
 ```
 
 ### 記録の版数の記述方法について
-記録の版数を記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+記録の版数を記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 診療科の記述方法について
-記録を記載した診療科の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+記録を記載した診療科の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### イベント日時の記述方法について
-イベント日時の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+イベント日時の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 最終更新日時の記述方法について
-最終更新日時の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+最終更新日時の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 入力者の記述方法について
-入力者の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+入力者の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### タイトルの記述方法について
-タイトルの記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+タイトルの記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 記事入力日時の記述方法について
-記事ごとの入力日時の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+記事ごとの入力日時の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 記事入力者の記述方法について
-記事ごとの入力者の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+記事ごとの入力者の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 添付ファイル、添付画像とそのサムネイル画像の記述方法について
-添付ファイル、添付画像とそのサムネイル画像の記述方法については、親プロファイル「[JP_Composition_ClinicalNote_Common]」の記述の通りとする。
+添付ファイル、添付画像とそのサムネイル画像の記述方法については、親プロファイル「[JP_Composition_ProgressNote_Common]」の記述の通りとする。
 
 ### 複数の記事グループの記述方法について
 本プロファイルでは、１つの記録の中に対象プロブレムおよびSOAP形式の記事のセット（以下、「記事グループ」と呼ぶ）が複数存在する場合に対応する。そのような場合には、記事グループごとに１から始まる連番を振り、各セクションについて「[JP_Composition_GroupNo]」拡張を使用してその連番を記述することで、どの記事グループに属するかを識別できるようにする。記事グループが１つしかない場合はこの拡張は省略することができる。

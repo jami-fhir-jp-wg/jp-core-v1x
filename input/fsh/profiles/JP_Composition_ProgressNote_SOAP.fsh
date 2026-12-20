@@ -1,12 +1,12 @@
 // ==============================
 //   Profile 定義
 // ==============================
-Profile: JP_Composition_ClinicalNote_SOAP
-Parent: JP_Composition_ClinicalNote_Common
-Id: jp-composition-clinicalnote-soap
-Title: "JP Core Composition ClinicalNote SOAP Profile"
+Profile: JP_Composition_ProgressNote_SOAP
+Parent: JP_Composition_ProgressNote_Common
+Id: jp-composition-progressnote-soap
+Title: "JP Core Composition ProgressNote SOAP Profile"
 Description: "このプロファイルは、Compositionリソースに対して、SOAP形式の経過記録等に関する情報を送受信するための制約と拡張を定めたものである。"
-* ^url = "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ClinicalNote_SOAP"
+* ^url = "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ProgressNote_SOAP"
 * ^status = #active
 * ^date = "2026-11-01"
 * . ^short = "SOAP形式の経過記録等に関する詳細な情報"
@@ -15,7 +15,7 @@ Description: "このプロファイルは、Compositionリソースに対して�
 * type MS
 * type ^short = "記録の種別"
 * type ^definition = "記録の種別を表すコード。"
-* type from $JP_Composition_Type_ClinicalNote_SOAP_VS (preferred)
+* type from $JP_Composition_Type_ProgressNote_SOAP_VS (preferred)
 * type.coding.system 1..
 * type.coding.code 1.. 
 

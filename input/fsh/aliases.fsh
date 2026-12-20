@@ -17,6 +17,7 @@ Alias: $observation-category = http://terminology.hl7.org/CodeSystem/observation
 Alias: $patient-race-cs = http://terminology.hl7.org/CodeSystem/v3-Race
 Alias: $patient-race-vs = http://terminology.hl7.org/ValueSet/v3-Race
 Alias: $v2-0136 = http://terminology.hl7.org/ValueSet/v2-0136
+Alias: $v3-ActCode = http://terminology.hl7.org/CodeSystem/v3-ActCode
 
 // dicom
 Alias: $dicom-ontology = http://dicom.nema.org/resources/ontology/DCM

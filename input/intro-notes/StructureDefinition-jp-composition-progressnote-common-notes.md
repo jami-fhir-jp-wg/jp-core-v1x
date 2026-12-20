@@ -16,7 +16,7 @@
 |拡張|説明|定義|値型|
 |:----|:----|:----|:----|
 |記事グループNo|記事グループの連番<br/>《section配下》|[JP_Composition_GroupNo]|integer|
-|イベント日時|記録/記事が書かれた対象の日時<br/>《リソース直下ないしsection.section配下》|[JP_Composition_EventDateTime]|dateTime|
+|イベント日時|記事が書かれた対象の日時<br/>《section配下》|[JP_Composition_EventDateTime]|dateTime|
 |記事入力日時|記事ごとの入力日時<br/>《section配下》|[JP_Composition_DataEnterDateTime]|dateTime|
 |サムネイル画像|添付ファイルや添付画像などのサムネイル画像<br/>《section配下》|[JP_Composition_ThumbnailImage]|Attachment|
 
@@ -25,6 +25,7 @@
 |拡張|説明|定義|値型|
 |:----|:----|:----|:----|
 |診療科|記事が書かれた診療科<br/>《リソース直下》|[JP_Common_Department]|CodeableConcept|
+|入外区分|記事の対象となった診療行為の入外区分<br/>《リソース直下》|[JP_Common_InOut]|CodeableConcept|
 |版数|記事のバージョン<br/>《リソース直下》|[composition-clinicaldocument-versionNumber]|string|
 
 ### 制約一覧
@@ -39,8 +40,10 @@
 
 * 版数（拡張「[composition-clinicaldocument-versionNumber]」を使用）：記録の版数
 * 診療科（拡張「[JP_Common_Department]」を使用）：記録が書かれた診療科
+* 入外区分（拡張「[JP_Common_InOut]」を使用）：記録の対象となった診療行為の入外区分
 * 記録種別（type要素、category要素を使用）：記録の種別
-* イベント日時（拡張「[JP_Composition_EventDateTime]」を使用）：記録/記事が書かれた対象の日時。対象日時は通常date要素と同じになるが、事後入力によりdate要素と異なる場合に使用する。
+* 診察日時（event.period要素を使用）：記録の対象となった診療行為が行われた日時。通常date要素と同じになるが、事後入力によりdate要素と異なる場合に使用する。
+* イベント日時（拡張「[JP_Composition_EventDateTime]」を使用）：記事が書かれた対象の日時。通常date要素と同じになるが、事後入力や複数の時刻に対する記事入力によりdate要素と異なる場合に使用する。
 * 対象患者（subject要素を使用）：記録の対象となった患者
 * 最終更新日時（date要素を使用）：記録全体を更新した最終日時
 * 入力者（author要素を使用）：記録全体を入力した医療従事者
@@ -63,6 +66,7 @@
 | SHOULD           | patient               | reference | GET [base]/Compoisition?patient=Patient/123                                  |
 | MAY              | patient,type               | reference,token | GET [base]/Compoisition?patient=Patient/123&type=11506-3                                  |
 | MAY              | patient,date         | reference,date | GET [base]/Compoisition?patient=Patient/123&date=ge2026-08-24             |
+| MAY              | patient,period         | reference,date | GET [base]/Compoisition?patient=Patient/123&event=sa2026-08-24             |
 | MAY              | patient,type,date         | reference,token,date | GET [base]/Compoisition?patient=Patient/123&type=11506-3&date=ge2026-08-24 |
 
 ##### 必須検索パラメータ
@@ -128,7 +132,22 @@
    
       指定された患者および入力日のすべてのCompoisitionを含むBundleを検索する。
 
-3. 検索パラメータpatient, type, dateを指定し、該当するすべてのCompoisitionを検索
+3. 検索パラメータpatientとeventを指定し、該当するすべてのCompoisitionを検索
+
+      * event.periodに対する次の比較演算子のサポートを含む: gt,lt,ge,le,sa,eb
+      * AND検索のオプションのサポートを含む (例えば.event=[date]&event=[date]&...)
+      
+      ```
+      GET [base]/Compoisition?patient={reference}&event={gt|lt|ge|le|sa|eb}[date]{&event={gt|lt|ge|le|sa|eb}[date]&...}
+      ```
+      例：
+      ```
+      GET [base]/Compoisition?patient=Patient/123&event=ge2026-08-24
+      ```
+   
+      指定された患者および診療日以降のすべてのCompoisitionを含むBundleを検索する。
+
+4. 検索パラメータpatient, type, dateを指定し、該当するすべてのCompoisitionを検索
 
       * dateに対する次の比較演算子のサポートを含む: gt,lt,ge,le
       * AND検索のオプションのサポートを含む (例えば.date=[date]&date=[date]&...)
@@ -179,14 +198,58 @@ C-CDA on FHIRのProgress Noteでは、同一種別のセクションのインス
         "system": "http://jami.jp/SS-MIX2/CodeSystem/ClinicalDepartment",
         "code": "01",
         "display": "内科"
+      }, {
+        "system": "http://myhospital.com/CodeSystem/department",
+        "code": "01",
+        "display": "内科"
       } ]
     }
   } ]
 ```
 
+### 入外区分の記述方法について
+記録の対象となった診療行為の入外区分は、Compositionリソースの標準的な要素では記述が難しいため、JP Coreで定義されている「[JP_Common_InOut]」拡張を使用してCodeabacleConcept型で記述する。使用する標準コードはHL7 V3のActCodeコードシステムを推奨する。
+
+入外区分が「外来」の場合のインスタンス例を示す。
+```json
+  "extension": [ {
+    "url": "http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Common_InOut",
+    "valueCodeableConcept": {
+      "coding": [ {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB",
+        "display": "外来"
+      } ]
+    }
+  } ]
+```
+
+### 診察日時の記述方法について
+診察日時は記録が書かれた対象の診察が行われた日時のことで、通常date要素と同じ値になるはずであるが、いわゆる事後入力や確定後の追記によりdate要素と異なる値になる場合には、event.period要素を使用してPeriod型で記述する。
+
+開始日時、終了日時が管理されている場合は、event.period.start, event.period.end の各要素にそれぞれ記述する。終了日時が管理されていない場合は、event.period.endにはevent.period.startと同じ値を指定する。時刻情報が管理されていない場合は、診療日をevent.period.start, event.period.end の両方にセットする。
+
+診察日時を記述したevent要素のcode要素には「[JP_Composition_EventType_VS]」から「consul-datetime」を固定値としてセットする。同じくdetail要素にはその診察に関するEncounterリソースへの参照を記述してもよい。
+
+診察日時が「2026-08-19 11:00:00」の場合のインスタンス例を示す。
+```json
+  "event": [ {
+    "code": {
+      "coding": [ {
+        "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_Composition_EventType_CS",
+        "code": "consul-datetime",
+        "display": "診察日時"
+      } ]
+    },
+    "period": {
+      "start": "2026-08-19T11:00:00+09:00",
+      "end": "2026-08-19T11:00:00+09:00"
+    }
+  } ]
+```
+
 ### イベント日時の記述方法について
-イベント日時は、記録/記事が書かれた対象の日時のことで、通常date要素と同じ値になるはずであるが、いわゆる事後入力や確定後の追記によりdate要素と異なる値になる場合には、拡張「[JP_Composition_EventDateTime]」を使用してdateTime型で記述する。
-Compositionリソース直下のイベント日時は、記録全体が書かれた対象の日時（別名「診察日時」）を記述する。セクション配下のイベント日時は、そのセクションの記事が書かれた対象の日時を記述する。
+イベント日時は、記事が書かれた対象の日時のことで、通常date要素と同じ値になるはずであるが、複数の日時時点の記事を記述する（「経時記録」と呼ばれる場合もある）場合には、拡張「[JP_Composition_EventDateTime]」を使用してdateTime型で記述する。
 
 イベント日時が「2026-08-19 11:00:00」の場合のインスタンス例を示す。
 ```json

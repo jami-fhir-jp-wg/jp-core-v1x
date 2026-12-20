@@ -9,11 +9,9 @@ Description: "記録/記事のイベント日時を格納するための拡張"
 * ^status = #active
 * ^date = "2026-11-01"
 * ^context[0].type = #element
-* ^context[0].expression = "Composition"
-* ^context[1].type = #element
-* ^context[1].expression = "Composition.section"
-* . ^short = "記録/記事のイベント日時"
-* . ^definition = "記録/記事のイベント日時を格納するための拡張"
+* ^context[0].expression = "Composition.section"
+* . ^short = "記事のイベント日時"
+* . ^definition = "記事のイベント日時を格納するための拡張"
 * url = $JP_Composition_EventDateTime (exactly)
 * value[x] only dateTime
 * value[x] ^short = "記録/記事のイベント日時"
