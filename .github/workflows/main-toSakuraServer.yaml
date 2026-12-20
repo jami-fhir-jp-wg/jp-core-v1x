@@ -151,7 +151,7 @@ jobs:
       run: | 
         echo "$SSH_PRIVATE_KEY" > key && chmod 600 key
       env:
-          SSH_PRIVATE_SAKURA_KEY: ${{ secrets.SSH_PRIVATE_KEY_TO_JPFHIR }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY_TO_SAKURA_JPFHIR }}
           
     - name: STEP2 = prepare gtz files for upload to remote site
       run: | 
