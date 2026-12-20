@@ -21,7 +21,7 @@ def fillUrl(prefix, sb, extension = false)
                 pathfilebase = File.basename(URI.parse(fl).path,".json")
                 if File.basename(URI.parse(url).path) != "" then
                   urlfilebase = prefix + "-" + File.basename(URI.parse(url).path)
-                  sb << "ln -s " + pathfilebase + ".json.html " + urlfilebase + ".profile.json.html" + "\n" #--- .profileを追加 20261220 ---
+                  sb << "ln -s " + pathfilebase + ".profile.json.html " + urlfilebase + ".json.html" + "\n" #--- .profileを追加 20261220 ---
                   sb << "ln -s " + pathfilebase + ".html " + urlfilebase + ".html" + "\n"
                   sb << "ln -s " + pathfilebase + ".json " + urlfilebase + ".json" + "\n"
                 end
