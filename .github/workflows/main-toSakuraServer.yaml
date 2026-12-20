@@ -165,6 +165,12 @@ jobs:
         rm output/expansions.json
         rm output/expansions.xml
 
+    - name: STEP2.1 = ファイルの存在・リンク先を確認
+      run: | 
+        ls -l ./output/StructureDefinition-JP_AllergyIntolerance.json.html
+        stat -L ./output/StructureDefinition-JP_AllergyIntolerance.json.html
+        find ./output -xtype l -print
+
     - name: STEP3 = Deploy Implementation Guide
       if: success()
       uses: peaceiris/actions-gh-pages@v4
