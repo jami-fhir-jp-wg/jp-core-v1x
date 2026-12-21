@@ -135,6 +135,7 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
   #   - init #init: Messages describing the start up process (for debugging)
   #   - progress #progress: Overall progress messages
   special-url:
+    - "urn:oid:1.2.392.200250.3.2.100.700.19358409878"
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Client_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Server_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CodeSystem/HL70241
