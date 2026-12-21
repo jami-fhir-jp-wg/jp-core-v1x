@@ -64,6 +64,10 @@ bash _genonce.sh        # Linux/Mac
 _genonce.bat           # Windows
 
 # Continuous build (watches for changes)
+# Uses the IG Publisher Rapido watch mode (-rapido -watch), so a recent IG Publisher is required
+# (plain -watch is rejected or ignored). Update it with _updatePublisher.sh / _updatePublisher.bat.
+# Updating from an older IG Publisher (e.g. 1.8.x) can clear the package cache (~/.fhir/packages),
+# so run _updateTx.sh / _updateTx.bat again afterwards.
 bash _gencontinuous.sh  # Linux/Mac
 _gencontinuous.bat     # Windows
 ```

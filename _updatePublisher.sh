@@ -111,11 +111,13 @@ if [[ $skipPrompts == true ]] || [[ $response =~ ^[yY].*$ ]]; then
   cp /tmp/_genonce.new _genonce.bat
   rm /tmp/_genonce.new
 
-  curl -L $gencont_bat_url -o /tmp/_gencontinuous.new
-  cp /tmp/_gencontinuous.new _gencontinuous.bat
-  rm /tmp/_gencontinuous.new
+# _gencontinuous.bat はプロジェクト独自管理（-rapido -watch）のため、HL7 配布版（-watch のみ）で上書きしない
+#  curl -L $gencont_bat_url -o /tmp/_gencontinuous.new
+#  cp /tmp/_gencontinuous.new _gencontinuous.bat
+#  rm /tmp/_gencontinuous.new
 
 # シェルファイルをカスタマイズしているため、ダウンロード部分はコメントアウト
+# (_genonce.sh / _gencontinuous.sh / _updatePublisher.sh はプロジェクト独自管理のため、HL7 配布版で上書きしない)
 #   curl -L $gencont_sh_url -o /tmp/_gencontinuous.new
 #   cp /tmp/_gencontinuous.new _gencontinuous.sh
 #   rm /tmp/_gencontinuous.new
