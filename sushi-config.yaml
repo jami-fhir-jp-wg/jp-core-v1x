@@ -52,6 +52,16 @@ pages:
       title: Medication Group
     group-diagnostic.md:
       title: Diagnostic Group
+      seamat-coronaryct-overview.md:
+        title: SEAMAT 冠動脈CT
+        seamat-coronaryct-complete-example-report.md:
+          title: Complete Example（冠動脈CT）
+        seamat-coronaryct-screen-sample-report.md:
+          title: Screen Sample（冠動脈CT）
+        seamat-coronaryct-coronary-dominance-validation.md:
+          title: 冠動脈優位性とセグメント存在の検証
+        seamat-coronaryct-terminology.md:
+          title: 冠動脈CT 用語・コード体系
     group-clinical.md:
       title: Clinical Group
     group-workflow.md:
