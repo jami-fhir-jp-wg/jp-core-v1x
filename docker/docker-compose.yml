@@ -1,14 +1,33 @@
+# 使い方 (docker フォルダで実行):
+#   docker compose up --build    # または build-ig.sh / build-ig.ps1 (所要時間を表示)
+# ビルド結果はリポジトリ直下の output フォルダに出力される。
 services:
   ig_compiler:
+    # docker compose up は同名のイメージがあると再ビルドしない。
+    # Dockerfile を変更したらタグを上げ、古いイメージが使われ続けないようにする。
+    image: jp-core-ig-compiler:v2
+    pull_policy: never  # レジストリには公開していない (未作成ならローカルでビルドされる)
     build:
-        context: .
-        dockerfile: Dockerfile
-        args:
-          JPPACKAGECOREtgz: fhir_dotFHIR_packages.tgz
-          JPTerminologyCOREdir: jpfhir-terminology#1.4.0
-          JPTerminologyCOREPtgz: jpfhir-terminology.r4-1.4.0.tgz
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JPPACKAGECOREtgz: fhir_dotFHIR_packages.tgz
+        JPTerminologyCOREdir: jpfhir-terminology#1.4.0
+        JPTerminologyCOREPtgz: jpfhir-terminology.r4-1.4.0.tgz
+    environment:
+      # develop の CI (.github/workflows/develop.yaml) と同じバージョンに固定する。
+      # 3.0.5 以降は custom-template が信頼されていないテンプレートとして拒否され、ビルドが停止する。
+      IG_PUBLISHER_VERSION: 2.0.25
     volumes:
-      - ../:/repository
-      - ./entrypoint.sh:/bin/entrypoint.sh
+      # リポジトリ (読み取り専用)。entrypoint.sh が作業用ボリュームへ同期してからビルドする
+      - ../:/source:ro
+      # ビルド結果のコピー先
+      - ../output:/destination
+      # 作業用ボリューム。bind mount より I/O が速く、input-cache 等をビルド間で保持する
+      - ig-work:/repository
+      - ./entrypoint.sh:/bin/entrypoint.sh:ro
     working_dir: /app
     entrypoint: /bin/entrypoint.sh
+
+volumes:
+  ig-work:
