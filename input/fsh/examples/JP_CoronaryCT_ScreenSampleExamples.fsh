@@ -82,7 +82,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25013-0 "seg1_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg1Calcification
@@ -95,7 +95,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25029-0 "seg1_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg1Existence
@@ -108,7 +108,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg1_existence "seg1_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg1Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg1Calcification)
 
@@ -123,7 +123,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25014-0 "seg2_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15328-0
+* valueCodeableConcept = $Loinc_CS|2.82#LA15328-0 "50-69%"
 
 
 Instance: SEAMATScreenSampleSeg2Calcification
@@ -136,7 +136,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25030-0 "seg2_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg2Existence
@@ -149,7 +149,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg2_existence "seg2_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg2Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg2Calcification)
 
@@ -164,7 +164,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25015-0 "seg3_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg3Calcification
@@ -177,7 +177,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25031-0 "seg3_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg3Existence
@@ -190,7 +190,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg3_existence "seg3_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg3Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg3Calcification)
 
@@ -205,7 +205,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25017-0 "seg4PD_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg4PDCalcification
@@ -218,7 +218,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25033-0 "seg4PD_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg4PDExistence
@@ -231,7 +231,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg4PD_existence "seg4PD_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg4PDStenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg4PDCalcification)
 
@@ -246,7 +246,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25016-0 "seg4AV_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg4AVCalcification
@@ -259,7 +259,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25032-0 "seg4AV_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg4AVExistence
@@ -272,7 +272,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg4AV_existence "seg4AV_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg4AVStenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg4AVCalcification)
 
@@ -287,7 +287,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25018-0 "seg5_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg5Calcification
@@ -300,7 +300,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25034-0 "seg5_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg5Existence
@@ -313,7 +313,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg5_existence "seg5_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg5Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg5Calcification)
 
@@ -341,7 +341,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25035-0 "seg6_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg6Existence
@@ -354,7 +354,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg6_existence "seg6_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg6Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg6Calcification)
 
@@ -369,7 +369,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25020-0 "seg7_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15253-0
+* valueCodeableConcept = $Loinc_CS|2.82#LA15253-0 "100%"
 
 
 Instance: SEAMATScreenSampleSeg7Calcification
@@ -382,7 +382,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25036-0 "seg7_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg7Existence
@@ -395,7 +395,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg7_existence "seg7_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg7Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg7Calcification)
 
@@ -410,7 +410,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25021-0 "seg8_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg8Calcification
@@ -423,7 +423,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25037-0 "seg8_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg8Existence
@@ -436,7 +436,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg8_existence "seg8_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg8Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg8Calcification)
 
@@ -451,7 +451,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25022-0 "seg9_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg9Calcification
@@ -464,7 +464,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25038-0 "seg9_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg9Existence
@@ -477,7 +477,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg9_existence "seg9_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg9Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg9Calcification)
 
@@ -505,7 +505,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25039-0 "seg10_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg10Existence
@@ -518,7 +518,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg10_existence "seg10_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg10Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg10Calcification)
 
@@ -533,7 +533,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25024-0 "seg11_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg11Calcification
@@ -546,7 +546,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25040-0 "seg11_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg11Existence
@@ -559,7 +559,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg11_existence "seg11_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg11Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg11Calcification)
 
@@ -574,7 +574,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25025-0 "seg12_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg12Calcification
@@ -587,7 +587,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25041-0 "seg12_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg12Existence
@@ -600,7 +600,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg12_existence "seg12_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg12Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg12Calcification)
 
@@ -615,7 +615,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25026-0 "seg13_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15253-0
+* valueCodeableConcept = $Loinc_CS|2.82#LA15253-0 "100%"
 
 
 Instance: SEAMATScreenSampleSeg13Calcification
@@ -628,7 +628,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25042-0 "seg13_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg13Existence
@@ -641,7 +641,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg13_existence "seg13_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg13Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg13Calcification)
 
@@ -656,7 +656,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25027-0 "seg14_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg14Calcification
@@ -669,7 +669,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25043-0 "seg14_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg14Existence
@@ -682,7 +682,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg14_existence "seg14_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg14Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg14Calcification)
 
@@ -697,7 +697,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25028-0 "seg15_Stenosis"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1
+* valueCodeableConcept = $Loinc_CS|2.82#LA15243-1 "0%"
 
 
 Instance: SEAMATScreenSampleSeg15Calcification
@@ -710,7 +710,7 @@ Description: "提供されたSEAMAT冠動脈CTレポート画面サンプルか�
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTLOCAL#CCT-25044-0 "seg15_calcification"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA137-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA137-2 "None"
 
 
 Instance: SEAMATScreenSampleSeg15Existence
@@ -723,7 +723,7 @@ Description: "画面サンプルに当該セグメントの所見が記録され
 * category[first] = $JP_SimpleObservationCategory_CS#imaging
 * code = $SEAMAT_CCTPROV#seg15_existence "seg15_existence"
 * subject = Reference(SEAMATScreenSamplePatient)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATScreenSampleSeg15Stenosis)
 * hasMember[1] = Reference(SEAMATScreenSampleSeg15Calcification)
 

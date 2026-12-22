@@ -220,7 +220,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA15328-0
+* valueCodeableConcept = $Loinc_CS|2.82#LA15328-0 "50-69%"
 
 
 Instance: SEAMATCompleteExampleSeg2NR
@@ -235,7 +235,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg6Stenosis
@@ -265,7 +265,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg6LA
@@ -280,7 +280,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg10Stenosis
@@ -310,7 +310,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA6752-5
+* valueCodeableConcept = $Loinc_CS|2.82#LA6752-5 "Mild"
 
 
 Instance: SEAMATCompleteExampleSeg10SC
@@ -325,7 +325,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg3Aneurysm
@@ -340,7 +340,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg7Stent
@@ -355,7 +355,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA33-6
+* valueCodeableConcept = $Loinc_CS|2.82#LA33-6 "Yes"
 
 
 Instance: SEAMATCompleteExampleSeg8Graft
@@ -400,7 +400,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg2Stenosis)
 * hasMember[1] = Reference(SEAMATCompleteExampleSeg2NR)
 
@@ -417,7 +417,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg3Aneurysm)
 
 
@@ -433,7 +433,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg6Stenosis)
 * hasMember[1] = Reference(SEAMATCompleteExampleSeg6PR)
 * hasMember[2] = Reference(SEAMATCompleteExampleSeg6LA)
@@ -451,7 +451,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg7Stent)
 
 
@@ -467,7 +467,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg8Graft)
 
 
@@ -483,7 +483,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg9Comment)
 
 
@@ -499,7 +499,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4
+* valueCodeableConcept = $Loinc_CS|2.82#LA9633-4 "Present"
 * hasMember[0] = Reference(SEAMATCompleteExampleSeg10Stenosis)
 * hasMember[1] = Reference(SEAMATCompleteExampleSeg10Calcification)
 * hasMember[2] = Reference(SEAMATCompleteExampleSeg10SC)
@@ -517,7 +517,7 @@ Description: "SEAMAT冠動脈CTのComplete Exampleで使用する合成データ
 * subject = Reference(SEAMATCompleteExamplePatient)
 * effectiveDateTime = "2026-08-27T09:30:00+09:00"
 * performer[0] = Reference(SEAMATCompleteExampleRadiologist)
-* valueCodeableConcept = $Loinc_CS|2.82#LA9634-2
+* valueCodeableConcept = $Loinc_CS|2.82#LA9634-2 "Absent"
 
 
 Instance: SEAMATCompleteExampleSummaryComment
