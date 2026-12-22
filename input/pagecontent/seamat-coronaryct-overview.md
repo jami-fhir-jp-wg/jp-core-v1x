@@ -1,0 +1,41 @@
+冠動脈CT検査レポートのSEAMAT構造化データをFHIR R4で表現する。既存のSEAMAT項目コードを優先し、セグメント存在には暫定項目コードとLOINC Present/Absentを使用する。正式な項目コードの採番およびConceptMapは今後の検討事項とする。
+
+## プロファイル
+
+- [JP_DiagnosticReport_Radiology_CoronaryCT](StructureDefinition-jp-diagnosticreport-radiology-coronaryct.html)
+- [JP_Observation_CoronaryCT_Aneurysm](StructureDefinition-jp-observation-coronaryct-aneurysm.html)
+- [JP_Observation_CoronaryCT_CTModel](StructureDefinition-jp-observation-coronaryct-ct-model.html)
+- [JP_Observation_CoronaryCT_Calcification](StructureDefinition-jp-observation-coronaryct-calcification.html)
+- [JP_Observation_CoronaryCT_CalciumScore](StructureDefinition-jp-observation-coronaryct-calcium-score.html)
+- [JP_Observation_CoronaryCT_ClinicalDiagnosis](StructureDefinition-jp-observation-coronaryct-clinical-diagnosis.html)
+- [JP_Observation_CoronaryCT_Comment](StructureDefinition-jp-observation-coronaryct-comment.html)
+- [JP_Observation_CoronaryCT_ContrastVolume](StructureDefinition-jp-observation-coronaryct-contrast-volume.html)
+- [JP_Observation_CoronaryCT_CoronaryDominance](StructureDefinition-jp-observation-coronaryct-coronary-dominance.html)
+- [JP_Observation_CoronaryCT_CoronaryHistory](StructureDefinition-jp-observation-coronaryct-coronary-history.html)
+- [JP_Observation_CoronaryCT_Diagnosis](StructureDefinition-jp-observation-coronaryct-diagnosis.html)
+- [JP_Observation_CoronaryCT_ExamInfo](StructureDefinition-jp-observation-coronaryct-exam-info.html)
+- [JP_Observation_CoronaryCT_ExaminationPurpose](StructureDefinition-jp-observation-coronaryct-examination-purpose.html)
+- [JP_Observation_CoronaryCT_Graft](StructureDefinition-jp-observation-coronaryct-graft.html)
+- [JP_Observation_CoronaryCT_HeartRate](StructureDefinition-jp-observation-coronaryct-heart-rate.html)
+- [JP_Observation_CoronaryCT_ImageQuality](StructureDefinition-jp-observation-coronaryct-image-quality.html)
+- [JP_Observation_CoronaryCT_LA](StructureDefinition-jp-observation-coronaryct-la.html)
+- [JP_Observation_CoronaryCT_NR](StructureDefinition-jp-observation-coronaryct-nr.html)
+- [JP_Observation_CoronaryCT_PR](StructureDefinition-jp-observation-coronaryct-pr.html)
+- [JP_Observation_CoronaryCT_PoorImageQualityCause](StructureDefinition-jp-observation-coronaryct-poor-image-quality-cause.html)
+- [JP_Observation_CoronaryCT_PreExaminationMedication](StructureDefinition-jp-observation-coronaryct-pre-examination-medication.html)
+- [JP_Observation_CoronaryCT_RadiationDose](StructureDefinition-jp-observation-coronaryct-radiation-dose.html)
+- [JP_Observation_CoronaryCT_ReportItem](StructureDefinition-jp-observation-coronaryct-report-item.html)
+- [JP_Observation_CoronaryCT_SC](StructureDefinition-jp-observation-coronaryct-sc.html)
+- [JP_Observation_CoronaryCT_SegmentComment](StructureDefinition-jp-observation-coronaryct-segment-comment.html)
+- [JP_Observation_CoronaryCT_SegmentExistence](StructureDefinition-jp-observation-coronaryct-segment-existence.html)
+- [JP_Observation_CoronaryCT_SegmentFindingItem](StructureDefinition-jp-observation-coronaryct-segment-finding-item.html)
+- [JP_Observation_CoronaryCT_Stenosis](StructureDefinition-jp-observation-coronaryct-stenosis.html)
+- [JP_Observation_CoronaryCT_Stent](StructureDefinition-jp-observation-coronaryct-stent.html)
+- [JP_Observation_CoronaryCT_Summary](StructureDefinition-jp-observation-coronaryct-summary.html)
+
+## 関連資料
+
+- [Complete Example（冠動脈CT）](seamat-coronaryct-complete-example-report.html)
+- [Screen Sample（冠動脈CT）](seamat-coronaryct-screen-sample-report.html)
+- [冠動脈優位性とセグメント存在の検証](seamat-coronaryct-coronary-dominance-validation.html)
+- [冠動脈CT 用語・コード体系](seamat-coronaryct-terminology.html)

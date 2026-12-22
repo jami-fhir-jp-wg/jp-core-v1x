@@ -52,6 +52,16 @@ pages:
       title: Medication Group
     group-diagnostic.md:
       title: Diagnostic Group
+      seamat-coronaryct-overview.md:
+        title: SEAMAT 冠動脈CT
+        seamat-coronaryct-complete-example-report.md:
+          title: Complete Example（冠動脈CT）
+        seamat-coronaryct-screen-sample-report.md:
+          title: Screen Sample（冠動脈CT）
+        seamat-coronaryct-coronary-dominance-validation.md:
+          title: 冠動脈優位性とセグメント存在の検証
+        seamat-coronaryct-terminology.md:
+          title: 冠動脈CT 用語・コード体系
     group-clinical.md:
       title: Clinical Group
     group-workflow.md:
@@ -135,6 +145,60 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
   #   - init #init: Messages describing the start up process (for debugging)
   #   - progress #progress: Overall progress messages
   special-url:
+    - "http://jpfhir.jp/fhir/core/CodeSystem/JP_CoronaryCT_Provisional_CS"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_DiagnosticReport_Radiology_CoronaryCT"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Aneurysm"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_CTModel"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Calcification"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_CalciumScore"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ClinicalDiagnosis"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Comment"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ContrastVolume"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_CoronaryDominance"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_CoronaryHistory"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Diagnosis"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ExamInfo"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ExaminationPurpose"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Graft"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_HeartRate"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ImageQuality"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_LA"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_NR"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_PR"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_PoorImageQualityCause"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_PreExaminationMedication"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_RadiationDose"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_ReportItem"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_SC"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_SegmentComment"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_SegmentExistence"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_SegmentFindingItem"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Stenosis"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Stent"
+    - "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_CoronaryCT_Summary"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_AneurysmItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_CalcificationItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_CalcificationValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_CommentItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_CoronaryDominanceValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_CoronaryHistoryValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_ExamInfoItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_GraftItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_GraftValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_ImageQualityValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_LAItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_NRItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_PRItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_PoorImageQualityCauseValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_PreExaminationMedicationValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_SCItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_SegmentExistenceItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_SegmentExistenceValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_SegmentFindingPresence_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_StenosisItemCode_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_StenosisValue_VS"
+    - "http://jpfhir.jp/fhir/core/ValueSet/JP_CoronaryCT_StentItemCode_VS"
+    - "urn:oid:1.2.392.200250.3.2.100.700.19358409878"
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Client_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Server_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CodeSystem/HL70241
