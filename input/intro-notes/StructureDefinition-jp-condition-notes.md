@@ -86,7 +86,7 @@
       GET [base]/Condition?patient=Patient/123&clinical-status=active
       ```
       ```
-      GET [base]/Condition?patient=Patient/123&clinical-status=http://hl7.org/fhir/ValueSet/condition-clinical|active
+      GET [base]/Condition?patient=Patient/123&clinical-status=http://terminology.hl7.org/CodeSystem/condition-clinical|active
       ```
    
       指定された患者およびステータスのすべてのConditionを含むBundleを検索する。
@@ -103,7 +103,7 @@
       GET [base]/Condition?patient=Patient/123&verification-status=confirmed
       ```
       ```
-      GET [base]/Condition?patient=Patient/123&verification-status=http://hl7.org/fhir/ValueSet/condition-ver-status|confirmed
+      GET [base]/Condition?patient=Patient/123&verification-status=http://terminology.hl7.org/CodeSystem/condition-ver-status|confirmed
       ```
    
       指定された患者およびステータスのすべてのConditionを含むBundleを検索する。
@@ -120,7 +120,7 @@
       GET [base]/Condition?patient=Patient/123&category=claim-diagnosis
       ``` 
       ```
-      GET [base]/Condition?patient=Patient/123&category=http://hl7.org/fhir/ValueSet/condition-category|claim-diagnosis
+      GET [base]/Condition?patient=Patient/123&category=http://terminology.hl7.org/CodeSystem/condition-category|claim-diagnosis
       ``` 
 
       指定された患者およびステータスのすべてのConditionを含むBundleを検索する。

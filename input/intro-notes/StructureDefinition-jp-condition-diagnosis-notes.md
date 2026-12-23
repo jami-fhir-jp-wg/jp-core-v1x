@@ -24,10 +24,10 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
 |病名|MEDIS ICD10対応標準病名マスター(管理番号)|MDCDX2|http://medis.or.jp/CodeSystem/master-disease-keyNumber|
 |病名|MEDIS ICD10対応標準病名マスター(交換用コード)|MDCDX2|http://medis.or.jp/CodeSystem/master-disease-exCode|
 |病名|ICD-10|ICD10|http://jpfhir.jp/fhir/core/mhlw/CodeSystem/ICD10-2013-full|
-|病名|レセプト電算用傷病名マスター|(なし)|http://jpfhir.jp/fhir/core/CodeSystem/JP_ConditionDisaseCodeReceipt_CS|
+|病名|レセプト電算用傷病名マスター|(なし)|http://jpfhir.jp/fhir/core/mhlw/CodeSystem/masterB-disease|
 |病名修飾語|MEDIS ICD10対応標準病名マスター(修飾語管理番号)|MDCDX2|http://medis.or.jp/CodeSystem/master-disease-modKeyNumber|
 |病名修飾語|MEDIS ICD10対応標準病名マスター(修飾語交換用コード)|MDCDX2|http://medis.or.jp/CodeSystem/master-disease-modExCode|
-|病名修飾語|レセプト電算用修飾語マスター|(なし)|http://jpfhir.jp/fhir/core/CodeSystem/JP_ConditionDiseaseModifierReceipt_CS|
+|病名修飾語|レセプト電算用修飾語マスター|(なし)|http://jpfhir.jp/fhir/core/mhlw/CodeSystem/masterZ-disease-modifier|
 |転帰区分|HL7表0241|HL70241|http://jpfhir.jp/fhir/core/CodeSystem/HL70241|
 |転帰区分|JHSD表0006|JHSD0006|http://jpfhir.jp/fhir/core/CodeSystem/JHSD0006|
 |転帰区分|レセプト電算システム転帰区分コード|(なし)|http://jpfhir.jp/fhir/core/CodeSystem/JP_ConditionDiseaseOutcomeReceipt_CS|
@@ -122,7 +122,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
       GET [base]/Condition?patient=Patient/123&clinical-status=active
       ```
       ```
-      GET [base]/Condition?patient=Patient/123&clinical-status=http://hl7.org/fhir/ValueSet/condition-clinical|active
+      GET [base]/Condition?patient=Patient/123&clinical-status=http://terminology.hl7.org/CodeSystem/condition-clinical|active
       ```
    
       指定された患者およびステータスのすべてのConditionを含むBundleを検索する。
@@ -137,7 +137,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
       GET [base]/Condition?patient=Patient/123&verification-status=confirmed
       ```
       ```
-      GET [base]/Condition?patient=Patient/123&verification-status=http://hl7.org/fhir/ValueSet/condition-ver-status|confirmed
+      GET [base]/Condition?patient=Patient/123&verification-status=http://terminology.hl7.org/CodeSystem/condition-ver-status|confirmed
       ```
    
       指定された患者および確認状態のすべてのConditionを含むBundleを検索する。
@@ -152,7 +152,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
       GET [base]/Condition?patient=Patient/123&category=claim-diagnosis
       ``` 
       ```
-      GET [base]/Condition?patient=Patient/123&category=http://hl7.org/fhir/ValueSet/condition-category|problem-list-item
+      GET [base]/Condition?patient=Patient/123&category=http://terminology.hl7.org/CodeSystem/condition-category|problem-list-item
       ``` 
 
       指定された患者およびカテゴリーのすべてのConditionを含むBundleを検索する。
@@ -195,7 +195,7 @@ HL7 V2系では用語集を識別するコードシステム名（以下、「CS
 ```
 
 ### 病名修飾語について
-病名修飾語は「急性」「過敏性」「症候群」などの修飾を病名に付加するためのものであり、Condition.code要素に対して定義した拡張「JP_Condition_DiseasePrefixModifier」「JP_Condition_DiseasePostfixModifier」を使用し、CodeableConcept型を使用して記録する。標準コードとしては、MEDIS ICD10対応標準病名マスターの修飾語交換用コード（"http://medis.or.jp/CodeSystem/master-disease-modExCode"）、レセプト電算資システム用修飾語コード("http://jpfhir.jp/fhir/core/CodeSystem/JP_ConditionDiseaseModifierReceipt_CS")、MEDIS ICD10対応標準病名マスターの修飾語管理番号（"http://medis.or.jp/CodeSystem/master-disease-modKeyNumber"）をを推奨する。この拡張を繰り返すことにより、複数の修飾語を記述することができる。
+病名修飾語は「急性」「過敏性」「症候群」などの修飾を病名に付加するためのものであり、Condition.code要素に対して定義した拡張「JP_Condition_DiseasePrefixModifier」「JP_Condition_DiseasePostfixModifier」を使用し、CodeableConcept型を使用して記録する。標準コードとしては、MEDIS ICD10対応標準病名マスターの修飾語交換用コード（"http://medis.or.jp/CodeSystem/master-disease-modExCode"）、レセプト電算資システム用修飾語コード("http://jpfhir.jp/fhir/core/mhlw/CodeSystem/masterZ-disease-modifier")、MEDIS ICD10対応標準病名マスターの修飾語管理番号（"http://medis.or.jp/CodeSystem/master-disease-modKeyNumber"）をを推奨する。この拡張を繰り返すことにより、複数の修飾語を記述することができる。
 
 「右橈骨遠位端骨折の術後」の場合のインスタンス例を示す。
 ```json
