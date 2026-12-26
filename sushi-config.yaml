@@ -138,6 +138,8 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Client_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CapabilityStatement/JP_Server_CapabilityStatement
     - http://jpfhir.jp/fhir/core/CodeSystem/HL70241
+    - http://jpfhir.jp/fhir/core/CodeSystem/JP_Composition_EventType_CS
+    - http://jpfhir.jp/fhir/core/CodeSystem/JP_Composition_Section_ProgressNote_FDAR_CS
     - http://jpfhir.jp/fhir/core/CodeSystem/JP_ConditionDiseaseOutcomeReceipt_CS
     - http://jpfhir.jp/fhir/core/CodeSystem/JP_DentalBodySite_CS
     - http://jpfhir.jp/fhir/core/CodeSystem/JP_DentalBodySiteStatus_CS
@@ -156,6 +158,10 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
     - http://jpfhir.jp/fhir/core/CodeSystem/JP_ObservationElectrocardiogramStressType_CS
     - http://jpfhir.jp/fhir/core/CodeSystem/JP_Undefined_CS
     - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Common_Department
+    - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Common_InOut
+    - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Composition_DataEnterDateTime
+    - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Composition_EventDateTIme
+    - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Composition_ThumbnailImage
     - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Condition_DiseaseOutcome
     - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Condition_DiseasePostfixModifier
     - http://jpfhir.jp/fhir/core/Extension/StructureDefinition/JP_Condition_DiseasePrefixModifier
@@ -208,6 +214,10 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_AllergyIntolerance
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Binary
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_CarePlan
+    - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ProgressNote_Common
+    - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ProgressNote_FDAR
+    - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ProgressNote_Others
+    - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Composition_ProgressNote_SOAP
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Condition
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Condition_Diagnosis
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Consent
@@ -276,6 +286,11 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ResearchSubject
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest_Common
     - http://jpfhir.jp/fhir/core/StructureDefinition/JP_Specimen_Common
+    - http://jpfhir.jp/fhir/core/ValueSet/JP_Common_InOut_VS
+    - http://jpfhir.jp/fhir/core/ValueSet/JP_Composition_EventType_VS
+    - http://jpfhir.jp/fhir/core/ValueSet/JP_Composition_Section_ProgressNote_FDAR_VS
+    - http://jpfhir.jp/fhir/core/ValueSet/JP_Composition_Type_ProgressNote_FDAR_VS
+    - http://jpfhir.jp/fhir/core/ValueSet/JP_Composition_Type_ProgressNote_SOAP_VS
     - http://jpfhir.jp/fhir/core/ValueSet/JP_Condition_BodySite_VS
     - http://jpfhir.jp/fhir/core/ValueSet/JP_ConditionDiseaseOutcomeReceipt_VS
     - http://jpfhir.jp/fhir/core/ValueSet/JP_DentalBodySite_VS
