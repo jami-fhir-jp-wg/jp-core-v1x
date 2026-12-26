@@ -88,7 +88,7 @@
     GET [base]/AllergyIntolerance?patient=Patient/123&clinical-status=active
     ```
     ```
-    GET [base]/AllergyIntolerance?patient=Patient/123&clinical-status=http://hl7.org/fhir/ValueSet/allergyintoleranceclinical|active
+    GET [base]/AllergyIntolerance?patient=Patient/123&clinical-status=http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical|active
     ```
     
     指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
@@ -105,7 +105,7 @@
     GET [base]/AllergyIntolerance?patient=Patient/123&verification-status=confirmed
     ```
     ```
-    GET [base]/AllergyIntolerance?patient=Patient/123&verification-status=http://hl7.org/fhir/ValueSet/allergyintoleranceverification|confirmed
+    GET [base]/AllergyIntolerance?patient=Patient/123&verification-status=http://terminology.hl7.org/CodeSystem/allergyintolerance-verification|confirmed
     ```
     
     指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
@@ -122,7 +122,7 @@
     GET [base]/AllergyIntolerance?patient=Patient/123&type=allergy
     ```
     ```
-    GET [base]/AllergyIntolerance?patient=Patient/123&category=http://hl7.org/fhir/ValueSet/allergy-intolerance-type|allergy
+    GET [base]/AllergyIntolerance?patient=Patient/123&type=http://hl7.org/fhir/allergy-intolerance-type|allergy
     ```
     
     指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
@@ -139,12 +139,12 @@
     GET [base]/AllergyIntolerance?patient=Patient/123&category=food
     ```
     ```
-    GET [base]/AllergyIntolerance?patient=Patient/123&category=http://hl7.org/fhir/ValueSet/condition-category|food
+    GET [base]/AllergyIntolerance?patient=Patient/123&category=http://hl7.org/fhir/allergy-intolerance-category|food
     ``` 
   
-  指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
+    指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
 
-1. 検索パラメータpatientとcriticality組みを指定し、該当するすべてのAllergyIntoleranceを検索
+6. 検索パラメータpatientとcriticality組みを指定し、該当するすべてのAllergyIntoleranceを検索
 
     * OR検索のサポートを含む(例えば criticality=[token],[token],...)
     
@@ -153,10 +153,10 @@
       ```
       例：
       ```
-      GET [base]/AllergyIntolerance?patient=Patient/123&&criticality=high
+      GET [base]/AllergyIntolerance?patient=Patient/123&criticality=high
       ```
       ```
-      GET [base]/AllergyIntolerance?patient=Patient/123&criticality=http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality|high
+      GET [base]/AllergyIntolerance?patient=Patient/123&criticality=http://hl7.org/fhir/allergy-intolerance-criticality|high
       ```
       
       指定された患者およびステータスのすべてのAllergyIntoleranceを含むBundleを返却する。
