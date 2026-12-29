@@ -107,3 +107,9 @@ RuleSet: AddJpDesignation(code, display)
 * ^concept[+].code = #{code}
 * ^concept[=].designation[+].language = #ja
 * ^concept[=].designation[=].value = "{display}"
+
+RuleSet: AddJpDesignationVS(system, code, display)
+* {system}#{code} "{display}"
+* {system}#{code} ^designation[0].language = #ja
+* {system}#{code} ^designation[0].value = "{display}"
+
