@@ -167,6 +167,7 @@ jobs:
 
 
     - name: STEP1 = ssh key generate  for copying all IG files to public JAMI WG Web site 
+      if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
       run: | 
         echo "$SSH_PRIVATE_KEY" > key && chmod 600 key
       env:
@@ -187,7 +188,7 @@ jobs:
         rm output/expansions.xml
 
     - name: STEP3 = Deploy Implementation Guide
-      if: success()
+      if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
       uses: peaceiris/actions-gh-pages@v4.1.0
       with:
         personal_token: ${{ secrets.PERSONAL_TOKEN }}
@@ -209,6 +210,7 @@ jobs:
         cd ../..
 
     - name: STEP5 = upload gtz files and  to remote site by rsync
+      if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
       run: | 
         ssh -i key  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no  -p ${{ secrets.SSH_PORT_JPFHIR }} ${{ secrets.JAMIWG_WEBHOST }}    'rm -rf ${{ secrets.JAMIWG_WEBPATH }}/jpfhir.jp/fhir/core/${{ env.release_version}}'
         ssh -i key  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no  -p ${{ secrets.SSH_PORT_JPFHIR }} ${{ secrets.JAMIWG_WEBHOST }}    'mkdir -p ${{ secrets.JAMIWG_WEBPATH }}/jpfhir.jp/fhir/core/${{ env.release_version}}'
