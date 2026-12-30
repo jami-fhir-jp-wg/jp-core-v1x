@@ -22,7 +22,7 @@ jobs:
         ruby-version: ['3.0']
     environment: SSH_PORT_SAKURA_JPFHIR  # JAMI WG アップロードサイトに関するアクセス情報の環境名
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
 
     - name: Extract branch name
       run: |
@@ -61,7 +61,7 @@ jobs:
         echo "version=$version" >> $GITHUB_OUTPUT
         echo "release_type=$release_type" >> $GITHUB_OUTPUT
 
-    - uses: bluwy/substitute-string-action@v1
+    - uses: bluwy/substitute-string-action@v4.0.0
       id: substitute_index
       with:
         _input-file: input/landing_page/_index.yml
@@ -77,7 +77,7 @@ jobs:
         _output-file: input/landing_page/_index.yml
 
     - name: Setup npm
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7.2.0
       with: 
         check-latest: true
 
@@ -98,14 +98,14 @@ jobs:
         file: publisher.jar
     
     - name: Download the file
-      uses: suisei-cn/actions-download-file@v1.6.0
+      uses: suisei-cn/actions-download-file@v1.6.1
       id: downloadfile1
       with:
         url: "https://github.com/kazuhiko-ohe/kazuhiko-ohe.github.io/releases/download/dotFHIRforDev/fhir_dotFHIR_packages.tgz"
         target: .
 
     - name: Download the file
-      uses: suisei-cn/actions-download-file@v1.6.0
+      uses: suisei-cn/actions-download-file@v1.6.1
       id: downloadfile2
       with:
         url: "https://github.com/kazuhiko-ohe/kazuhiko-ohe.github.io/releases/download/dotFHIRforDev/jpfhir-terminology.r4-2.0.0-test.tgz"
@@ -188,7 +188,7 @@ jobs:
 
     - name: STEP3 = Deploy Implementation Guide
       if: success()
-      uses: peaceiris/actions-gh-pages@v4
+      uses: peaceiris/actions-gh-pages@v4.1.0
       with:
         personal_token: ${{ secrets.PERSONAL_TOKEN }}
         external_repository: jami-fhir-jp-wg/jp-core-v1xpages
